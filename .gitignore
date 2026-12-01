@@ -1,0 +1,8 @@
+node_modules
+client/dist
+server/.data
+*.log
+.env
+
+# Slide gốc của môn học: không đưa lên repo
+*.pptx

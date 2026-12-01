@@ -1,0 +1,207 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "round": 1,
+      "prompt": "Đâu là đặc trưng của dân tộc theo nghĩa quốc gia dân tộc (nation)?",
+      "options": [
+        { "text": "Có chung phương thức sinh hoạt kinh tế", "correct": true },
+        { "text": "Có lãnh thổ chung ổn định, không bị chia cắt", "correct": true },
+        { "text": "Có chung một tôn giáo", "correct": false },
+        { "text": "Có sự quản lý của một nhà nước", "correct": true },
+        { "text": "Cùng chung một huyết thống", "correct": false }
+      ],
+      "explain": "Quốc gia dân tộc có 5 đặc trưng: chung phương thức sinh hoạt kinh tế, lãnh thổ chung ổn định, sự quản lý của một nhà nước, ngôn ngữ chung và nét tâm lý biểu hiện qua văn hoá. Tôn giáo và huyết thống không phải đặc trưng."
+    },
+    {
+      "id": "q2",
+      "round": 1,
+      "prompt": "Dân tộc theo nghĩa tộc người (ethnie) có những đặc trưng nào?",
+      "options": [
+        { "text": "Cộng đồng về ngôn ngữ", "correct": true },
+        { "text": "Cộng đồng về văn hoá", "correct": true },
+        { "text": "Ý thức tự giác tộc người", "correct": true },
+        { "text": "Có lãnh thổ chung không bị chia cắt", "correct": false },
+        { "text": "Có nhà nước riêng", "correct": false }
+      ],
+      "explain": "Tộc người có 3 đặc trưng: cộng đồng ngôn ngữ, cộng đồng văn hoá và ý thức tự giác tộc người. Lãnh thổ và nhà nước là đặc trưng của quốc gia dân tộc."
+    },
+    {
+      "id": "q3",
+      "round": 1,
+      "prompt": "Nhận định nào đúng về sự hình thành dân tộc?",
+      "options": [
+        { "text": "Phương Tây: dân tộc xuất hiện khi phương thức sản xuất TBCN thay thế phương thức sản xuất phong kiến", "correct": true },
+        { "text": "Phương Đông: hình thành trên cơ sở văn hoá, tâm lý dân tộc đã phát triển tương đối chín muồi", "correct": true },
+        { "text": "Phương Đông: hình thành khi cộng đồng kinh tế đã phát triển cao và thống nhất", "correct": false },
+        { "text": "Phương Đông: cộng đồng kinh tế nhìn chung còn kém phát triển, phân tán", "correct": true },
+        { "text": "Phương Tây: dân tộc hình thành trước khi xã hội có giai cấp", "correct": false }
+      ],
+      "explain": "Ở phương Đông, văn hoá và tâm lý dân tộc chín muồi trước, trong khi cộng đồng kinh tế còn kém phát triển, phân tán. Ở phương Tây, dân tộc ra đời cùng phương thức sản xuất tư bản chủ nghĩa."
+    },
+    {
+      "id": "q4",
+      "round": 1,
+      "prompt": "Nhận định nào đúng về hai nghĩa của khái niệm dân tộc?",
+      "options": [
+        { "text": "Quốc gia dân tộc là một cộng đồng chính trị – xã hội", "correct": true },
+        { "text": "Một tộc người có thể chỉ có ngôn ngữ nói, chưa có chữ viết", "correct": true },
+        { "text": "Một quốc gia dân tộc có thể gồm nhiều tộc người", "correct": true },
+        { "text": "Mỗi tộc người bắt buộc phải có nhà nước riêng", "correct": false },
+        { "text": "Tộc người và quốc gia dân tộc luôn trùng khớp nhau", "correct": false }
+      ],
+      "explain": "Việt Nam là một quốc gia dân tộc gồm 54 tộc người. Cộng đồng ngôn ngữ của tộc người có thể gồm cả nói và viết, hoặc chỉ riêng ngôn ngữ nói."
+    },
+    {
+      "id": "q5",
+      "round": 2,
+      "prompt": "Theo Lênin, đâu là xu hướng khách quan của sự phát triển quan hệ dân tộc?",
+      "options": [
+        { "text": "Cộng đồng dân cư muốn tách ra để hình thành dân tộc độc lập", "correct": true },
+        { "text": "Các dân tộc muốn liên hiệp lại với nhau", "correct": true },
+        { "text": "Dân tộc lớn đồng hoá dân tộc nhỏ", "correct": false },
+        { "text": "Các dân tộc có xu hướng biệt lập, đóng cửa", "correct": false },
+        { "text": "Sự liên hiệp có thể diễn ra giữa các dân tộc ở nhiều quốc gia", "correct": true }
+      ],
+      "explain": "Hai xu hướng khách quan: tách ra để thành lập dân tộc độc lập, và liên hiệp lại, kể cả giữa các dân tộc ở nhiều quốc gia khác nhau."
+    },
+    {
+      "id": "q6",
+      "round": 2,
+      "prompt": "Cương lĩnh dân tộc của chủ nghĩa Mác – Lênin gồm những nội dung nào?",
+      "options": [
+        { "text": "Các dân tộc hoàn toàn bình đẳng", "correct": true },
+        { "text": "Các dân tộc được quyền tự quyết", "correct": true },
+        { "text": "Liên hiệp công nhân tất cả các dân tộc", "correct": true },
+        { "text": "Dân tộc đa số lãnh đạo dân tộc thiểu số", "correct": false },
+        { "text": "Hoà hợp dân tộc bằng đồng hoá văn hoá", "correct": false }
+      ],
+      "explain": "Cương lĩnh dân tộc có ba nội dung: các dân tộc hoàn toàn bình đẳng, các dân tộc được quyền tự quyết, liên hiệp công nhân tất cả các dân tộc."
+    },
+    {
+      "id": "q7",
+      "round": 2,
+      "prompt": "Quyền dân tộc tự quyết bao gồm những nội dung nào?",
+      "options": [
+        { "text": "Tự quyết định chế độ chính trị và con đường phát triển", "correct": true },
+        { "text": "Quyền tách ra thành lập quốc gia dân tộc độc lập", "correct": true },
+        { "text": "Quyền tự nguyện liên hiệp với dân tộc khác", "correct": true },
+        { "text": "Ủng hộ mọi yêu sách ly khai, chia rẽ dân tộc", "correct": false },
+        { "text": "Quyền can thiệp vào công việc nội bộ của dân tộc khác", "correct": false }
+      ],
+      "explain": "Quyền tự quyết là quyền làm chủ vận mệnh dân tộc, gồm quyền tách ra và quyền tự nguyện liên hiệp. Nó không đồng nghĩa với ủng hộ các mưu đồ ly khai, chia rẽ."
+    },
+    {
+      "id": "q8",
+      "round": 2,
+      "prompt": "Nguyên tắc \"các dân tộc hoàn toàn bình đẳng\" có nghĩa là gì?",
+      "options": [
+        { "text": "Là quyền thiêng liêng của các dân tộc", "correct": true },
+        { "text": "Không phân biệt dân tộc lớn hay nhỏ, trình độ cao hay thấp", "correct": true },
+        { "text": "Bình đẳng trên mọi lĩnh vực chính trị, kinh tế, văn hoá, xã hội", "correct": true },
+        { "text": "Chỉ áp dụng trong nội bộ một quốc gia", "correct": false },
+        { "text": "Dân tộc phát triển hơn được hưởng nhiều quyền hơn", "correct": false }
+      ],
+      "explain": "Bình đẳng là quyền thiêng liêng của mọi dân tộc, không phân biệt lớn nhỏ, trình độ, và được thực hiện trên mọi lĩnh vực, cả trong một quốc gia lẫn giữa các quốc gia."
+    },
+    {
+      "id": "q9",
+      "round": 3,
+      "prompt": "Đâu là đặc điểm dân tộc ở Việt Nam?",
+      "options": [
+        { "text": "Có sự chênh lệch về số dân giữa các tộc người", "correct": true },
+        { "text": "Các dân tộc cư trú xen kẽ nhau", "correct": true },
+        { "text": "Các dân tộc thiểu số phân bố chủ yếu ở địa bàn có vị trí chiến lược quan trọng", "correct": true },
+        { "text": "Các dân tộc có trình độ phát triển đồng đều", "correct": false },
+        { "text": "Mỗi dân tộc sống tách biệt trên vùng lãnh thổ riêng", "correct": false }
+      ],
+      "explain": "Các dân tộc Việt Nam chênh lệch số dân, cư trú xen kẽ, và dân tộc thiểu số tập trung ở các địa bàn chiến lược như biên giới, vùng núi."
+    },
+    {
+      "id": "q10",
+      "round": 3,
+      "prompt": "Nhận định nào đúng về các dân tộc ở Việt Nam?",
+      "options": [
+        { "text": "Có trình độ phát triển không đồng đều", "correct": true },
+        { "text": "Có truyền thống đoàn kết gắn bó lâu đời", "correct": true },
+        { "text": "Mỗi dân tộc có bản sắc văn hoá riêng, góp phần tạo nên văn hoá Việt Nam thống nhất", "correct": true },
+        { "text": "Các dân tộc có chung một tiếng mẹ đẻ", "correct": false },
+        { "text": "Việt Nam có 54 dân tộc", "correct": true }
+      ],
+      "explain": "54 dân tộc Việt Nam phát triển không đồng đều, có truyền thống đoàn kết lâu đời, và mỗi dân tộc có bản sắc văn hoá riêng trong nền văn hoá thống nhất."
+    },
+    {
+      "id": "q11",
+      "round": 3,
+      "prompt": "Đâu là quan điểm của Đảng, Nhà nước Việt Nam về vấn đề dân tộc?",
+      "options": [
+        { "text": "Vấn đề dân tộc là chiến lược cơ bản, lâu dài, đồng thời cấp bách", "correct": true },
+        { "text": "Các dân tộc bình đẳng, đoàn kết, tôn trọng, giúp nhau cùng phát triển", "correct": true },
+        { "text": "Ưu tiên đầu tư phát triển kinh tế – xã hội vùng dân tộc và miền núi", "correct": true },
+        { "text": "Công tác dân tộc là việc riêng của cơ quan chuyên trách", "correct": false },
+        { "text": "Phát triển kinh tế trước, văn hoá để sau", "correct": false }
+      ],
+      "explain": "Công tác dân tộc là nhiệm vụ của toàn Đảng, toàn dân, toàn quân và cả hệ thống chính trị, với yêu cầu phát triển toàn diện mọi lĩnh vực."
+    },
+    {
+      "id": "q12",
+      "round": 3,
+      "prompt": "Câu chốt: nội dung nào đúng với chính sách dân tộc theo từng lĩnh vực?",
+      "options": [
+        { "text": "Chính trị: bình đẳng, đoàn kết, tôn trọng, giúp nhau cùng phát triển", "correct": true },
+        { "text": "Kinh tế: phát triển kinh tế – xã hội miền núi, vùng đồng bào dân tộc thiểu số", "correct": true },
+        { "text": "Văn hoá: xây dựng nền văn hoá tiên tiến, đậm đà bản sắc dân tộc", "correct": true },
+        { "text": "Xã hội: đảm bảo an sinh xã hội vùng đồng bào dân tộc thiểu số", "correct": true },
+        { "text": "An ninh – quốc phòng: rút lực lượng khỏi biên giới để tập trung làm kinh tế", "correct": false }
+      ],
+      "explain": "Chính sách dân tộc gồm 5 lĩnh vực. Về an ninh – quốc phòng, phải tăng cường sức mạnh bảo vệ Tổ quốc, giữ ổn định chính trị và trật tự an toàn xã hội."
+    }
+  ],
+  "backups": [
+    {
+      "id": "d1",
+      "round": 2,
+      "prompt": "Nội dung \"liên hiệp công nhân tất cả các dân tộc\" có ý nghĩa gì?",
+      "options": [
+        { "text": "Phản ánh sự thống nhất giữa giải phóng dân tộc và giải phóng giai cấp", "correct": true },
+        { "text": "Là cơ sở đoàn kết nhân dân lao động các dân tộc", "correct": true },
+        { "text": "Chỉ dành cho công nhân thuộc dân tộc đa số", "correct": false },
+        { "text": "Là giải pháp liên kết các nội dung của cương lĩnh dân tộc", "correct": true },
+        { "text": "Thay thế cho quyền dân tộc tự quyết", "correct": false }
+      ],
+      "explain": "Liên hiệp công nhân các dân tộc gắn giải phóng dân tộc với giải phóng giai cấp và kết nối ba nội dung của cương lĩnh thành một chỉnh thể."
+    },
+    {
+      "id": "d2",
+      "round": 2,
+      "prompt": "Ngày nay, xu hướng liên hiệp giữa các dân tộc thể hiện ở đâu?",
+      "options": [
+        { "text": "Sự ra đời các liên minh khu vực", "correct": true },
+        { "text": "Hợp tác quốc tế đa phương", "correct": true },
+        { "text": "Xoá bỏ hàng rào ngăn cách giữa các dân tộc", "correct": true },
+        { "text": "Xoá bỏ bản sắc riêng của từng dân tộc", "correct": false },
+        { "text": "Bắt buộc sáp nhập lãnh thổ", "correct": false }
+      ],
+      "explain": "Liên hiệp là tự nguyện, hợp tác cùng phát triển; không xoá bỏ bản sắc và không cưỡng ép sáp nhập."
+    },
+    {
+      "id": "d3",
+      "round": 3,
+      "prompt": "Công tác dân tộc và thực hiện chính sách dân tộc là nhiệm vụ của ai?",
+      "options": [
+        { "text": "Toàn Đảng", "correct": true },
+        { "text": "Toàn dân", "correct": true },
+        { "text": "Toàn quân", "correct": true },
+        { "text": "Toàn bộ hệ thống chính trị", "correct": true },
+        { "text": "Chỉ riêng đồng bào dân tộc thiểu số", "correct": false }
+      ],
+      "explain": "Công tác dân tộc là nhiệm vụ của toàn Đảng, toàn dân, toàn quân, của các cấp, các ngành và toàn bộ hệ thống chính trị."
+    }
+  ],
+  "tiebreak": {
+    "prompt": "Theo Tổng điều tra dân số năm 2019, dân tộc Kinh chiếm bao nhiêu phần trăm dân số Việt Nam?",
+    "answer": 85.3,
+    "unit": "%",
+    "explain": "Dân tộc Kinh chiếm khoảng 85,3% dân số; 53 dân tộc thiểu số chiếm khoảng 14,7%."
+  }
+}

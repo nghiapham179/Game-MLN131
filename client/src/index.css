@@ -1,0 +1,147 @@
+@import 'tailwindcss';
+
+/* Token theo hệ thiết kế (ui-ux-pro-max): nền tối tông đồng, đỏ son + vàng, chữ Chakra Petch / Be Vietnam Pro */
+@theme {
+  --color-bg: #140d0b;
+  --color-surface: #1f1512;
+  --color-surface-2: #2a1d18;
+  --color-line: rgb(255 230 200 / 0.1);
+  --color-line-strong: rgb(255 230 200 / 0.2);
+  --color-fg: #fbf3e8;
+  --color-muted: #c8b8a6;
+  --color-faint: #8f7f70;
+  --color-primary: #e5383b;
+  --color-gold: #f5b83d;
+  --color-on-gold: #1a0f00;
+  --color-good: #3ccb7f;
+  --color-bad: #ff5a5f;
+  --color-shield: #5fb4ff;
+
+  --font-display: 'Chakra Petch', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hoạ tiết thổ cẩm rất nhẹ, chỉ dùng cho dải trang trí */
+.brocade {
+  background-image:
+    repeating-linear-gradient(135deg, rgb(245 184 61 / 0.14) 0 2px, transparent 2px 12px),
+    repeating-linear-gradient(45deg, rgb(229 56 59 / 0.12) 0 2px, transparent 2px 12px);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mọi thứ bấm được: phản hồi khi nhấn (emil-design-eng) */
+.press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.press:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.press:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Thanh máu: chỉ animate transform */
+.hp-fill {
+  transform-origin: left center;
+  transition: transform 520ms var(--ease-out);
+}
+.hp-ghost {
+  transform-origin: left center;
+  transition: transform 900ms var(--ease-in-out) 280ms;
+}
+
+/* Vào màn: lệch nhịp */
+.rise {
+  animation: rise 420ms var(--ease-out) both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+.float-up {
+  animation: float-up 1100ms var(--ease-out) forwards;
+}
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.9);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -46px) scale(1);
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 1400ms var(--ease-out) infinite;
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(245 184 61 / 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(245 184 61 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .float-up {
+    animation: fade 200ms ease both;
+  }
+  .pulse-ring {
+    animation: none;
+  }
+  .hp-fill,
+  .hp-ghost {
+    transition-duration: 200ms;
+    transition-delay: 0ms;
+  }
+  .press:active:not(:disabled) {
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
