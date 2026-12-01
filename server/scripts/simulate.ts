@@ -16,12 +16,12 @@ type Strategy = 'weakest' | 'strongest' | 'random' | 'auto';
 const STRATEGIES: Strategy[] = ['weakest', 'strongest', 'random', 'auto'];
 const pick = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 
-/** Bot xếp ~90% số thẻ, mỗi thẻ đúng với xác suất acc; câu điền từ đúng với xác suất acc × 0.9. */
+/** Khi sai bị trừ máu, bot bỏ trống ~10% số thẻ; khi không bị trừ thì xếp hết. Mỗi thẻ đúng với xác suất acc; câu điền từ đúng với xác suất acc × 0.9. */
 function botAnswer(team: TeamState, teams: TeamState[], q: QuestionDef, acc: number, strat: Strategy): Answer {
   const raw: Pick<Answer, 'placements' | 'text'> = {};
   if (q.kind === 'sort') {
     raw.placements = q.items.map((it) => {
-      if (Math.random() > 0.9) return null;
+      if (GAME_CONFIG.rounds[q.round].wrong > 0 && Math.random() > 0.9) return null;
       if (Math.random() < acc) return it.bucket;
       const others = q.buckets.map((_, b) => b).filter((b) => b !== it.bucket);
       return pick(others);
@@ -101,5 +101,7 @@ console.log('\nSố đội còn sống lúc kết thúc:');
 for (const k of Object.keys(survivors).map(Number).sort((a, b) => a - b)) console.log(`  ${k} đội: ${pct(survivors[k])}`);
 console.log(`\nCâu bị loại đầu tiên (trung bình): ${(firstElim / Math.max(1, firstElimCount)).toFixed(1)}`);
 console.log(`Ván phải dùng câu phân định: ${pct(tiebreaks)}`);
-const late = Object.entries(endAt).filter(([k]) => Number(k) >= 10).reduce((a, [, v]) => a + v, 0);
-console.log(`Ván kết thúc ở câu 10–12: ${pct(late)}\n`);
+const N = bank.questions.length;
+const late = Object.entries(endAt).filter(([k]) => Number(k) >= N - 1).reduce((a, [, v]) => a + v, 0);
+console.log(`Ván đi tới 2 câu cuối (${N - 1}–${N}): ${pct(late)}
+`);

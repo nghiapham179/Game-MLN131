@@ -117,43 +117,6 @@
       "explain": "Việt Nam là một quốc gia dân tộc gồm 54 tộc người. Kinh, Tày, Ê Đê là các tộc người cùng sống trong quốc gia dân tộc Việt Nam."
     },
     {
-      "id": "q4",
-      "round": 1,
-      "kind": "sort",
-      "prompt": "Nhận định nào đúng, nhận định nào sai?",
-      "buckets": [
-        "Đúng",
-        "Sai"
-      ],
-      "items": [
-        {
-          "text": "Quốc gia dân tộc là cộng đồng chính trị – xã hội",
-          "bucket": 0
-        },
-        {
-          "text": "Một quốc gia dân tộc có thể gồm nhiều tộc người",
-          "bucket": 0
-        },
-        {
-          "text": "Ý thức tự giác tộc người là tiêu chí quan trọng nhất để phân định tộc người",
-          "bucket": 0
-        },
-        {
-          "text": "Mỗi tộc người bắt buộc phải có nhà nước riêng",
-          "bucket": 1
-        },
-        {
-          "text": "Tộc người và quốc gia dân tộc luôn trùng nhau",
-          "bucket": 1
-        },
-        {
-          "text": "Tộc người nào cũng phải có chữ viết riêng",
-          "bucket": 1
-        }
-      ],
-      "explain": "Quốc gia dân tộc là cộng đồng chính trị – xã hội, có thể gồm nhiều tộc người. Tộc người không cần nhà nước riêng, và ngôn ngữ của tộc người có thể chỉ có tiếng nói, chưa có chữ viết."
-    },
-    {
       "id": "q5",
       "round": 2,
       "kind": "sort",
@@ -227,80 +190,6 @@
         }
       ],
       "explain": "Bình đẳng: không phân biệt dân tộc lớn – nhỏ. Tự quyết: quyền tách ra và quyền tự nguyện liên hiệp. Liên hiệp công nhân: thống nhất giải phóng dân tộc với giải phóng giai cấp."
-    },
-    {
-      "id": "q7",
-      "round": 2,
-      "kind": "sort",
-      "prompt": "Điều nào thuộc quyền dân tộc tự quyết?",
-      "buckets": [
-        "Thuộc quyền tự quyết",
-        "Không phải tự quyết"
-      ],
-      "items": [
-        {
-          "text": "Tự quyết định chế độ chính trị và con đường phát triển",
-          "bucket": 0
-        },
-        {
-          "text": "Quyền tách ra thành lập quốc gia độc lập",
-          "bucket": 0
-        },
-        {
-          "text": "Quyền tự nguyện liên hiệp với dân tộc khác",
-          "bucket": 0
-        },
-        {
-          "text": "Ủng hộ mọi yêu sách ly khai, chia rẽ dân tộc",
-          "bucket": 1
-        },
-        {
-          "text": "Can thiệp vào công việc nội bộ của dân tộc khác",
-          "bucket": 1
-        },
-        {
-          "text": "Lợi dụng chiêu bài “dân tộc tự quyết” để gây bạo loạn",
-          "bucket": 1
-        }
-      ],
-      "explain": "Quyền tự quyết là quyền làm chủ vận mệnh dân tộc, gồm quyền tách ra và quyền tự nguyện liên hiệp. Nó không đồng nghĩa với ủng hộ ly khai, chia rẽ hay can thiệp vào nội bộ dân tộc khác."
-    },
-    {
-      "id": "q8",
-      "round": 2,
-      "kind": "sort",
-      "prompt": "Điều nào đúng với nguyên tắc “các dân tộc hoàn toàn bình đẳng”?",
-      "buckets": [
-        "Đúng",
-        "Sai"
-      ],
-      "items": [
-        {
-          "text": "Là quyền thiêng liêng của các dân tộc",
-          "bucket": 0
-        },
-        {
-          "text": "Không phân biệt dân tộc lớn hay nhỏ, trình độ cao hay thấp",
-          "bucket": 0
-        },
-        {
-          "text": "Được thực hiện trên mọi lĩnh vực",
-          "bucket": 0
-        },
-        {
-          "text": "Chỉ áp dụng trong nội bộ một quốc gia",
-          "bucket": 1
-        },
-        {
-          "text": "Dân tộc phát triển hơn được hưởng nhiều quyền hơn",
-          "bucket": 1
-        },
-        {
-          "text": "Dân tộc đa số lãnh đạo dân tộc thiểu số",
-          "bucket": 1
-        }
-      ],
-      "explain": "Bình đẳng là quyền thiêng liêng của mọi dân tộc, không phân biệt lớn nhỏ, trình độ, trên mọi lĩnh vực, cả trong một quốc gia lẫn giữa các quốc gia."
     },
     {
       "id": "q9",
@@ -384,6 +273,55 @@
       "explain": "Chính sách dân tộc gồm 5 lĩnh vực: chính trị, kinh tế, văn hoá, xã hội và an ninh – quốc phòng, nhằm phát triển toàn diện vùng đồng bào dân tộc thiểu số."
     },
     {
+      "id": "q12",
+      "round": 3,
+      "kind": "fill",
+      "prompt": "Mỗi dân tộc có bản sắc văn hoá riêng, góp phần tạo nên sự phong phú, ___ của nền văn hoá Việt Nam thống nhất.",
+      "answers": [
+        "đa dạng"
+      ],
+      "explain": "Đặc điểm thứ sáu: mỗi dân tộc có bản sắc văn hoá riêng, góp phần tạo nên sự phong phú, đa dạng của nền văn hoá Việt Nam thống nhất."
+    }
+  ],
+  "backups": [
+    {
+      "id": "q7",
+      "round": 2,
+      "kind": "sort",
+      "prompt": "Điều nào thuộc quyền dân tộc tự quyết?",
+      "buckets": [
+        "Thuộc quyền tự quyết",
+        "Không phải tự quyết"
+      ],
+      "items": [
+        {
+          "text": "Tự quyết định chế độ chính trị và con đường phát triển",
+          "bucket": 0
+        },
+        {
+          "text": "Quyền tách ra thành lập quốc gia độc lập",
+          "bucket": 0
+        },
+        {
+          "text": "Quyền tự nguyện liên hiệp với dân tộc khác",
+          "bucket": 0
+        },
+        {
+          "text": "Ủng hộ mọi yêu sách ly khai, chia rẽ dân tộc",
+          "bucket": 1
+        },
+        {
+          "text": "Can thiệp vào công việc nội bộ của dân tộc khác",
+          "bucket": 1
+        },
+        {
+          "text": "Lợi dụng chiêu bài “dân tộc tự quyết” để gây bạo loạn",
+          "bucket": 1
+        }
+      ],
+      "explain": "Quyền tự quyết là quyền làm chủ vận mệnh dân tộc, gồm quyền tách ra và quyền tự nguyện liên hiệp. Nó không đồng nghĩa với ủng hộ ly khai, chia rẽ hay can thiệp vào nội bộ dân tộc khác."
+    },
+    {
       "id": "q11",
       "round": 3,
       "kind": "sort",
@@ -425,18 +363,6 @@
       "explain": "Công tác dân tộc là nhiệm vụ của toàn Đảng, toàn dân, toàn quân, các cấp, các ngành và toàn bộ hệ thống chính trị, với yêu cầu phát triển toàn diện và ưu tiên đầu tư vùng dân tộc, miền núi."
     },
     {
-      "id": "q12",
-      "round": 3,
-      "kind": "fill",
-      "prompt": "Mỗi dân tộc có bản sắc văn hoá riêng, góp phần tạo nên sự phong phú, ___ của nền văn hoá Việt Nam thống nhất.",
-      "answers": [
-        "đa dạng"
-      ],
-      "explain": "Đặc điểm thứ sáu: mỗi dân tộc có bản sắc văn hoá riêng, góp phần tạo nên sự phong phú, đa dạng của nền văn hoá Việt Nam thống nhất."
-    }
-  ],
-  "backups": [
-    {
       "id": "d1",
       "round": 2,
       "kind": "fill",
@@ -445,6 +371,80 @@
         "bình đẳng"
       ],
       "explain": "Cương lĩnh dân tộc của chủ nghĩa Mác – Lênin: các dân tộc hoàn toàn bình đẳng; các dân tộc được quyền tự quyết; liên hiệp công nhân tất cả các dân tộc."
+    },
+    {
+      "id": "q4",
+      "round": 1,
+      "kind": "sort",
+      "prompt": "Nhận định nào đúng, nhận định nào sai?",
+      "buckets": [
+        "Đúng",
+        "Sai"
+      ],
+      "items": [
+        {
+          "text": "Quốc gia dân tộc là cộng đồng chính trị – xã hội",
+          "bucket": 0
+        },
+        {
+          "text": "Một quốc gia dân tộc có thể gồm nhiều tộc người",
+          "bucket": 0
+        },
+        {
+          "text": "Ý thức tự giác tộc người là tiêu chí quan trọng nhất để phân định tộc người",
+          "bucket": 0
+        },
+        {
+          "text": "Mỗi tộc người bắt buộc phải có nhà nước riêng",
+          "bucket": 1
+        },
+        {
+          "text": "Tộc người và quốc gia dân tộc luôn trùng nhau",
+          "bucket": 1
+        },
+        {
+          "text": "Tộc người nào cũng phải có chữ viết riêng",
+          "bucket": 1
+        }
+      ],
+      "explain": "Quốc gia dân tộc là cộng đồng chính trị – xã hội, có thể gồm nhiều tộc người. Tộc người không cần nhà nước riêng, và ngôn ngữ của tộc người có thể chỉ có tiếng nói, chưa có chữ viết."
+    },
+    {
+      "id": "q8",
+      "round": 2,
+      "kind": "sort",
+      "prompt": "Điều nào đúng với nguyên tắc “các dân tộc hoàn toàn bình đẳng”?",
+      "buckets": [
+        "Đúng",
+        "Sai"
+      ],
+      "items": [
+        {
+          "text": "Là quyền thiêng liêng của các dân tộc",
+          "bucket": 0
+        },
+        {
+          "text": "Không phân biệt dân tộc lớn hay nhỏ, trình độ cao hay thấp",
+          "bucket": 0
+        },
+        {
+          "text": "Được thực hiện trên mọi lĩnh vực",
+          "bucket": 0
+        },
+        {
+          "text": "Chỉ áp dụng trong nội bộ một quốc gia",
+          "bucket": 1
+        },
+        {
+          "text": "Dân tộc phát triển hơn được hưởng nhiều quyền hơn",
+          "bucket": 1
+        },
+        {
+          "text": "Dân tộc đa số lãnh đạo dân tộc thiểu số",
+          "bucket": 1
+        }
+      ],
+      "explain": "Bình đẳng là quyền thiêng liêng của mọi dân tộc, không phân biệt lớn nhỏ, trình độ, trên mọi lĩnh vực, cả trong một quốc gia lẫn giữa các quốc gia."
     },
     {
       "id": "d2",

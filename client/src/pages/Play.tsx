@@ -217,7 +217,7 @@ function MyClass({ classId, send, canChange = false }: { classId: ClassId; send:
       <Panel className="p-4 text-sm leading-relaxed text-muted">
         <div className="mb-1 font-semibold text-fg">Cách chơi</div>
         Mỗi câu có 30 giây. Chạm vào <b className="text-fg">nhóm đúng</b> cho từng thẻ (câu chốt thì gõ từ khoá), rồi chọn đội muốn tấn công. Mỗi thẻ đúng là
-        một đòn, mỗi thẻ sai tự mất máu, thẻ để trống không tính. Đúng hết, không sai thẻ nào thì được hồi máu.
+        một đòn, xếp sai <b className="text-fg">không bị trừ máu</b>. Đúng hết, không sai thẻ nào thì được hồi máu.
       </Panel>
       <div className="mt-auto flex flex-col items-center gap-3 py-4 text-center">
         <span className="pulse-ring h-3 w-3 rounded-full bg-gold" />
@@ -274,8 +274,8 @@ function AnswerForm({ view, offset, send, alive }: { view: ClientView; offset: n
           </h2>
           <div className="mt-1 text-sm text-muted">
             {q.kind === 'sort'
-              ? `Mỗi thẻ đúng gây ${fmt(q.hit)} · thẻ sai tự mất ${fmt(q.wrong)} · để trống không tính`
-              : `Điền đúng gây ${fmt(q.hit)} · sai tự mất ${fmt(q.wrong)} · gõ không dấu vẫn được`}
+              ? `Mỗi thẻ đúng gây ${fmt(q.hit)}${q.wrong > 0 ? ` · thẻ sai tự mất ${fmt(q.wrong)}` : ' · sai không bị trừ máu'}`
+              : `Điền đúng gây ${fmt(q.hit)}${q.wrong > 0 ? ` · sai tự mất ${fmt(q.wrong)}` : ' · sai không bị trừ máu'} · gõ không dấu vẫn được`}
           </div>
         </div>
         <TimerRing ms={locked ? 0 : ms} total={GAME_CONFIG.answerSeconds * 1000} size={60} paused={view.paused} />

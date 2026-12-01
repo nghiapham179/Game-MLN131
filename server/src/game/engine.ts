@@ -160,10 +160,11 @@ export function resolveQuestion(
   const heal = new Map<ClassId, number>();
   for (const t of alive) {
     const r = results[t.classId]!;
-    if (r.wrongCount > 0) {
-      const amount = Math.round(r.wrongCount * round.wrong);
-      add(damage, t.classId, amount);
-      selfEvents.push({ type: 'self', team: t.classId, amount, wrong: r.wrongCount });
+    // Sát thương khi sai có thể đặt bằng 0 (không trừ máu): khi đó không phát sự kiện.
+    const selfAmount = Math.round(r.wrongCount * round.wrong);
+    if (selfAmount > 0) {
+      add(damage, t.classId, selfAmount);
+      selfEvents.push({ type: 'self', team: t.classId, amount: selfAmount, wrong: r.wrongCount });
     }
     if (r.perfect) {
       const amount =

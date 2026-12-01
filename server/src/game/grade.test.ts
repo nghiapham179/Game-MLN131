@@ -63,9 +63,10 @@ describe('chấm câu điền từ', () => {
 
 describe('bộ câu hỏi', () => {
   const all = [...bank.questions, ...bank.backups] as unknown as QuestionDef[];
-  it('12 câu chính, mỗi vòng 4 câu', () => {
-    expect(bank.questions).toHaveLength(12);
-    for (const r of [1, 2, 3]) expect(bank.questions.filter((q) => q.round === r)).toHaveLength(4);
+  it('8 câu chính, vòng nào cũng có câu, câu cuối là điền từ', () => {
+    expect(bank.questions).toHaveLength(8);
+    for (const r of [1, 2, 3]) expect(bank.questions.filter((q) => q.round === r).length).toBeGreaterThanOrEqual(2);
+    expect(bank.questions.at(-1)!.kind).toBe('fill');
   });
   it('mỗi câu xếp thẻ hợp lệ: nhóm nào cũng có thẻ, id không trùng', () => {
     expect(new Set(all.map((q) => q.id)).size).toBe(all.length);

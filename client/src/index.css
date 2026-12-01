@@ -123,10 +123,39 @@ body {
   }
 }
 
+/* Công bố đội thắng */
+.win-pop {
+  animation: win-pop 700ms var(--ease-out) both;
+}
+@keyframes win-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+}
+.win-rays {
+  background: repeating-conic-gradient(from 0deg, var(--ray) 0deg 5deg, transparent 5deg 15deg);
+  mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+  animation: win-spin 60s linear infinite;
+}
+@keyframes win-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.win-stage {
+  transition: opacity 450ms var(--ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rise,
-  .float-up {
+  .float-up,
+  .win-pop {
     animation: fade 200ms ease both;
+  }
+  .win-rays {
+    animation: none;
   }
   .pulse-ring {
     animation: none;

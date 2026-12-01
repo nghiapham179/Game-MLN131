@@ -1,7 +1,8 @@
 /**
  * Chấm bài cho hai dạng câu và quy về "ý" để engine tính sát thương như cũ.
  * - sort: xếp từng thẻ vào đúng nhóm. Xếp đúng hết = SORT_UNITS đòn, dù câu có bao nhiêu thẻ.
- * - fill: điền từ khoá. Đúng = FILL_WEIGHT đòn, sai = tự mất máu một lần, bỏ trống = không tính.
+ * - fill: điền từ khoá. Đúng = FILL_WEIGHT đòn, sai = một ý sai, bỏ trống = không tính.
+ * Ý sai chỉ trừ máu khi `wrong` của vòng > 0 (hiện đặt 0: sai không bị trừ).
  */
 import type { Answer, ClassId, GradedAnswer } from '../../../shared/types';
 

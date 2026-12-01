@@ -226,7 +226,7 @@ function Battle({ view, offset }: { view: ClientView; offset: number }) {
             <Swords size={16} className="text-good" /> {q.kind === 'sort' ? 'mỗi thẻ đúng' : 'điền đúng'} −{fmt(q.hit)}
           </span>
           <span className="flex items-center gap-1.5">
-            <X size={16} className="text-bad" /> {q.kind === 'sort' ? 'thẻ sai' : 'sai'} tự −{fmt(q.wrong)}
+            <X size={16} className="text-muted" /> {q.wrong > 0 ? `${q.kind === 'sort' ? 'thẻ sai' : 'sai'} tự −${fmt(q.wrong)}` : 'sai không bị trừ máu'}
           </span>
         </div>
         <div className="ml-auto flex items-center gap-4">
@@ -246,7 +246,7 @@ function Battle({ view, offset }: { view: ClientView; offset: number }) {
         <div className="flex min-h-0 flex-col gap-4">
           <Panel className="p-[1.4vw]">
             <div className="mb-2 text-sm font-semibold uppercase tracking-[0.14em] text-gold">
-              {q.kind === 'sort' ? 'Xếp mỗi thẻ vào đúng nhóm · để trống không bị trừ' : 'Điền từ còn thiếu · gõ không dấu vẫn được'}
+              {q.kind === 'sort' ? 'Xếp mỗi thẻ vào đúng nhóm · xếp sai không bị trừ máu' : 'Điền từ còn thiếu · gõ không dấu vẫn được'}
             </div>
             <h2 className={`font-bold leading-tight ${q.kind === 'fill' ? 'text-[clamp(1.6rem,2.6vw,3rem)]' : 'text-[clamp(1.35rem,2vw,2.4rem)]'}`}>
               <PromptText prompt={q.prompt} answer={shown ? q.fillAnswer : undefined} />
@@ -538,8 +538,57 @@ function useRoundBanner(round: number, title: string) {
         <div className="font-display text-[clamp(3rem,7vw,8rem)] font-bold leading-none text-gold">VÒNG {show}</div>
         <div className="mt-3 text-[clamp(1.3rem,2.4vw,2.6rem)] font-semibold">{title}</div>
         <div className="mt-2 text-lg text-muted">
-          Mỗi đáp án đúng gây {GAME_CONFIG.rounds[show]?.hit} sát thương · mỗi đáp án sai tự mất {GAME_CONFIG.rounds[show]?.wrong}
+          Sát thương cơ bản {GAME_CONFIG.rounds[show]?.hit}
+          {(GAME_CONFIG.rounds[show]?.wrong ?? 0) > 0 ? ` · sai tự mất ${GAME_CONFIG.rounds[show]?.wrong}` : ' · trả lời sai không bị trừ máu'}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- Công bố đội thắng ---------------- */
+
+/** Màn toàn khung công bố đội thắng, tự chuyển sang bục vinh danh sau vài giây (bấm để qua ngay). */
+function WinnerStage({ winner, row, visible, onSkip }: { winner: ClassId; row?: { hp: number; dealt: number }; visible: boolean; onSkip: () => void }) {
+  const st = CLASS_STYLE[winner];
+  const def = CLASS_BY_ID[winner];
+  return (
+    <div
+      className="win-stage absolute inset-0 z-30 grid cursor-pointer place-items-center overflow-hidden bg-bg"
+      style={{ opacity: visible ? 1 : 0, pointerEvents: visible ? 'auto' : 'none' }}
+      onClick={onSkip}
+      role="dialog"
+      aria-label={`Đội ${def.name} chiến thắng`}
+    >
+      <div
+        aria-hidden
+        className="win-rays absolute left-1/2 top-1/2 h-[160vmax] w-[160vmax] -translate-x-1/2 -translate-y-1/2 opacity-40"
+        style={{ ['--ray' as string]: `${st.color}55` }}
+      />
+      <div aria-hidden className="absolute inset-0" style={{ background: `radial-gradient(circle at 50% 45%, ${st.color}33, transparent 55%)` }} />
+      <div className="relative flex flex-col items-center gap-[2vh] text-center">
+        <Crown className="win-pop text-gold" style={{ width: '7vh', height: '7vh' }} />
+        <div className="win-pop text-[clamp(1rem,1.6vw,1.8rem)] font-semibold uppercase tracking-[0.3em] text-gold" style={{ animationDelay: '120ms' }}>
+          Đội chiến thắng
+        </div>
+        <div className="win-pop" style={{ animationDelay: '220ms' }}>
+          <ClassIcon id={winner} size={Math.round(Math.min(window.innerHeight * 0.24, 240))} />
+        </div>
+        <h1
+          className="win-pop font-display text-[clamp(3rem,7.5vw,9rem)] font-bold leading-none"
+          style={{ color: st.color, animationDelay: '360ms', textShadow: `0 0 40px ${st.color}55` }}
+        >
+          {def.name}
+        </h1>
+        <div className="win-pop text-[clamp(1rem,1.5vw,1.7rem)] text-muted" style={{ animationDelay: '480ms' }}>
+          {def.concept}
+        </div>
+        {row && (
+          <div className="win-pop tabular mt-[1vh] flex gap-3 text-[clamp(1rem,1.4vw,1.6rem)]" style={{ animationDelay: '600ms' }}>
+            <span className="rounded-full border border-line-strong px-5 py-1.5">{row.hp > 0 ? `Còn ${row.hp} máu` : 'Trụ đến cuối'}</span>
+            <span className="rounded-full border border-line-strong px-5 py-1.5">Gây {row.dealt} sát thương</span>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -598,14 +647,19 @@ function End({ view }: { view: ClientView }) {
   const order = [top[1], top[0], top[2]].filter(Boolean);
   const heights: Record<number, string> = { 1: '62%', 2: '46%', 3: '34%' };
   const played = useRef(false);
+  const [announce, setAnnounce] = useState(true);
   useEffect(() => {
     if (!played.current) {
       played.current = true;
       sfx.fanfare();
     }
+    const t = setTimeout(() => setAnnounce(false), 6000);
+    return () => clearTimeout(t);
   }, []);
+  const champ = ranking.find((r) => r.place === 1);
   return (
-    <div className="flex flex-1 flex-col gap-6 p-[2.5vw]">
+    <div className="relative flex flex-1 flex-col gap-6 p-[2.5vw]">
+      {view.winner && <WinnerStage winner={view.winner} row={champ} visible={announce} onSkip={() => setAnnounce(false)} />}
       <div className="text-center">
         <div className="text-sm uppercase tracking-[0.2em] text-gold">Kết thúc trận</div>
         <h1 className="font-display text-[clamp(2.2rem,4.4vw,4.8rem)] font-bold leading-tight">

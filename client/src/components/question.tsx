@@ -54,12 +54,12 @@ export function Verdict({ ok, size = 20 }: { ok: boolean; size?: number }) {
 
 const RULES: { icon: ReactNode; title: string; text: string }[] = [
   { icon: <QrCode />, title: 'Vào trận', text: 'Mỗi đội 1 điện thoại: quét QR, nhập mã phòng, chọn 1 class. Mỗi class có máu, sát thương và kỹ năng riêng.' },
-  { icon: <Layers />, title: 'Xếp thẻ', text: 'Mỗi câu 30 giây. Chạm vào nhóm đúng cho từng thẻ. Không chắc thì để trống, không bị trừ.' },
+  { icon: <Layers />, title: 'Xếp thẻ', text: 'Mỗi câu 30 giây. Chạm vào nhóm đúng cho từng thẻ. Xếp sai không bị trừ máu, cứ mạnh dạn chọn.' },
   { icon: <PenLine />, title: 'Điền từ', text: 'Câu chốt cuối trận: gõ từ khoá còn thiếu. Gõ không dấu vẫn được tính.' },
-  { icon: <Crosshair />, title: 'Tấn công', text: 'Mỗi thẻ đúng là một đòn vào đội bạn chọn. Thẻ sai thì tự mất máu.' },
+  { icon: <Crosshair />, title: 'Tấn công', text: 'Mỗi thẻ đúng là một đòn vào đội bạn chọn. Càng đúng nhiều, đòn càng mạnh.' },
   { icon: <HeartPulse />, title: 'Hồi máu', text: 'Xếp đúng hết, không sai thẻ nào: được hồi máu.' },
   { icon: <Skull />, title: 'Bị loại', text: 'Hết máu thì bị loại, vẫn xem và trả lời để ôn bài nhưng không tính.' },
-  { icon: <Trophy />, title: 'Chiến thắng', text: 'Đội trụ lại cuối cùng, hoặc nhiều máu nhất sau 12 câu.' },
+  { icon: <Trophy />, title: 'Chiến thắng', text: 'Đội trụ lại cuối cùng, hoặc nhiều máu nhất sau 8 câu.' },
 ];
 
 export function RulesList({ compact = false, className = '' }: { compact?: boolean; className?: string }) {
