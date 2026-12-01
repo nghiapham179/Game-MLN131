@@ -1,12 +1,13 @@
-import { Check, Crown, Lightbulb, Shield, Swords, Volume2, VolumeX, X } from 'lucide-react';
+import { BookOpen, Check, Crown, Lightbulb, Shield, Swords, Volume2, VolumeX, X } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CLASSES, CLASS_BY_ID } from '../../../shared/classes';
 import { GAME_CONFIG } from '../../../shared/config';
 import type { ClassId, ClientView, RevealEvent, TeamState } from '../../../shared/types';
+import { BucketChip, PromptText, RulesList, Verdict, bucketColor, fmt } from '../components/question';
 import { Brand, ClassIcon, ClassName, ConnectionPill, HpBar, Panel, TimerRing } from '../components/ui';
 import { CLASS_STYLE } from '../lib/classStyle';
-import { LETTERS, useCountdown, useGame, useReducedMotion } from '../lib/game';
+import { useCountdown, useGame, useReducedMotion } from '../lib/game';
 import { describe, useRevealPlayback, type Step } from '../lib/reveal';
 import { setSoundEnabled, sfx } from '../lib/sound';
 
@@ -61,64 +62,62 @@ function Lobby({ view }: { view: ClientView }) {
   const url = `${window.location.origin}/play`;
   const display = url.replace(/^https?:\/\//, '');
   return (
-    <div className="grid flex-1 grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 p-[3vw]">
-      <div className="flex flex-col justify-center gap-8">
+    <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-[2.5vw] p-[2.5vw]">
+      <div className="flex min-h-0 flex-col justify-center gap-[3vh]">
         <Brand />
-        <h1 className="font-display text-[clamp(2.2rem,4vw,4.4rem)] font-bold leading-[1.05]">
+        <h1 className="font-display text-[clamp(2rem,3.4vw,4rem)] font-bold leading-[1.05]">
           Quét mã để <span className="text-gold">chọn đội</span>
         </h1>
-        <div className="flex items-center gap-8">
-          <div className="rounded-3xl bg-white p-4 shadow-[0_0_0_6px_rgb(245_184_61/0.25)]">
-            <QRCodeSVG value={url} size={260} level="M" marginSize={0} />
+        <div className="rounded-3xl bg-white p-4 shadow-[0_0_0_6px_rgb(245_184_61/0.25)] self-start">
+          <QRCodeSVG value={url} size={240} level="M" marginSize={0} style={{ width: 'min(16vw, 30vh)', height: 'auto' }} />
+        </div>
+        <div className="flex items-end gap-6">
+          <div>
+            <div className="text-sm uppercase tracking-[0.18em] text-muted">Mã phòng</div>
+            <div className="tabular font-display text-[clamp(2.8rem,5vw,5.5rem)] font-bold leading-none tracking-[0.12em] text-gold">{view.roomCode}</div>
           </div>
-          <div className="flex flex-col gap-5">
-            <div>
-              <div className="text-sm uppercase tracking-[0.18em] text-muted">Mã phòng</div>
-              <div className="tabular font-display text-[clamp(3rem,6vw,6rem)] font-bold leading-none tracking-[0.12em] text-gold">
-                {view.roomCode}
-              </div>
-            </div>
-            <div className="text-lg text-muted">
-              hoặc vào <span className="font-semibold text-fg">{display}</span>
-            </div>
+          <div className="pb-1 text-lg text-muted">
+            hoặc vào <span className="font-semibold text-fg">{display}</span>
           </div>
         </div>
-        <p className="max-w-xl text-lg text-muted">
-          Mỗi đội dùng 1 điện thoại. Chọn đúng để tấn công đối thủ, chọn sai thì tự mất máu. Đội trụ lại cuối cùng giành chiến thắng.
-        </p>
       </div>
-      <div className="grid grid-cols-2 content-center gap-4">
-        {CLASSES.map((c, i) => {
-          const claimed = view.claimed.includes(c.id);
-          const online = view.connected.includes(c.id);
-          return (
-            <div
-              key={c.id}
-              className="rise flex items-center gap-4 rounded-2xl border p-5 transition-[border-color,background-color] duration-300"
-              style={{
-                animationDelay: `${i * 60}ms`,
-                borderColor: claimed ? CLASS_STYLE[c.id].color : 'var(--color-line)',
-                background: claimed ? CLASS_STYLE[c.id].soft : 'var(--color-surface)',
-              }}
-            >
-              <ClassIcon id={c.id} size={56} dim={!claimed} />
-              <div className="min-w-0 flex-1">
-                <div className="font-display text-2xl font-bold">{c.name}</div>
-                <div className="text-muted">{c.role}</div>
-              </div>
+
+      <div className="flex min-h-0 flex-col justify-center gap-[2.2vh]">
+        <Panel className="p-[1.4vw]">
+          <h2 className="mb-[1.6vh] flex items-center gap-2 font-display text-[clamp(1.2rem,1.6vw,1.9rem)] font-bold">
+            <BookOpen className="text-gold" /> Luật chơi
+          </h2>
+          <RulesList className="grid-flow-col grid-cols-2 grid-rows-4" />
+        </Panel>
+        <div className="grid grid-cols-3 gap-3">
+          {CLASSES.map((c, i) => {
+            const claimed = view.claimed.includes(c.id);
+            const online = view.connected.includes(c.id);
+            return (
               <div
-                className="flex items-center gap-2 rounded-full px-3 py-1 text-sm font-semibold"
+                key={c.id}
+                className="rise flex items-center gap-3 rounded-2xl border p-[1vw] transition-[border-color,background-color] duration-300"
                 style={{
-                  background: claimed ? 'rgb(0 0 0 / 0.3)' : 'transparent',
-                  color: claimed ? (online ? 'var(--color-good)' : 'var(--color-bad)') : 'var(--color-faint)',
+                  animationDelay: `${i * 60}ms`,
+                  borderColor: claimed ? CLASS_STYLE[c.id].color : 'var(--color-line)',
+                  background: claimed ? CLASS_STYLE[c.id].soft : 'var(--color-surface)',
                 }}
               >
-                {claimed && <span className="h-2 w-2 rounded-full" style={{ background: 'currentColor' }} />}
-                {claimed ? (online ? 'Sẵn sàng' : 'Mất kết nối') : 'Còn trống'}
+                <ClassIcon id={c.id} size={48} dim={!claimed} />
+                <div className="min-w-0 flex-1">
+                  <div className="font-display text-[clamp(1rem,1.35vw,1.6rem)] font-bold leading-tight">{c.name}</div>
+                  <div
+                    className="mt-0.5 flex items-center gap-1.5 text-sm font-semibold"
+                    style={{ color: claimed ? (online ? 'var(--color-good)' : 'var(--color-bad)') : 'var(--color-faint)' }}
+                  >
+                    {claimed && <span className="h-2 w-2 rounded-full" style={{ background: 'currentColor' }} />}
+                    {claimed ? (online ? 'Sẵn sàng' : 'Mất kết nối') : `Còn trống · ${c.role}`}
+                  </div>
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );
@@ -211,7 +210,7 @@ function Battle({ view, offset }: { view: ClientView; offset: number }) {
   }, [secs, view.phase, view.paused]);
 
   const banner = useRoundBanner(q.round, q.roundTitle);
-  const correct = reveal && pb.answerShown ? new Set(reveal.correct) : null;
+  const shown = !!(reveal && pb.answerShown);
 
   return (
     <div className="relative flex flex-1 flex-col gap-[1.4vw] overflow-hidden p-[2vw]">
@@ -224,10 +223,10 @@ function Battle({ view, offset }: { view: ClientView; offset: number }) {
         </div>
         <div className="flex items-center gap-4 text-sm text-muted">
           <span className="flex items-center gap-1.5">
-            <Swords size={16} className="text-good" /> đúng −{q.hit}
+            <Swords size={16} className="text-good" /> {q.kind === 'sort' ? 'mỗi thẻ đúng' : 'điền đúng'} −{fmt(q.hit)}
           </span>
           <span className="flex items-center gap-1.5">
-            <X size={16} className="text-bad" /> sai tự −{q.wrong}
+            <X size={16} className="text-bad" /> {q.kind === 'sort' ? 'thẻ sai' : 'sai'} tự −{fmt(q.wrong)}
           </span>
         </div>
         <div className="ml-auto flex items-center gap-4">
@@ -245,49 +244,26 @@ function Battle({ view, offset }: { view: ClientView; offset: number }) {
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] gap-[1.4vw]">
         {/* Câu hỏi */}
         <div className="flex min-h-0 flex-col gap-4">
-          <Panel className="p-[1.6vw]">
+          <Panel className="p-[1.4vw]">
             <div className="mb-2 text-sm font-semibold uppercase tracking-[0.14em] text-gold">
-              Chọn tất cả đáp án đúng · có {q.correctCount} đáp án đúng
+              {q.kind === 'sort' ? 'Xếp mỗi thẻ vào đúng nhóm · để trống không bị trừ' : 'Điền từ còn thiếu · gõ không dấu vẫn được'}
             </div>
-            <h2 className="text-[clamp(1.4rem,2.2vw,2.6rem)] font-bold leading-tight">{q.prompt}</h2>
+            <h2 className={`font-bold leading-tight ${q.kind === 'fill' ? 'text-[clamp(1.6rem,2.6vw,3rem)]' : 'text-[clamp(1.35rem,2vw,2.4rem)]'}`}>
+              <PromptText prompt={q.prompt} answer={shown ? q.fillAnswer : undefined} />
+            </h2>
+            {q.kind === 'sort' && !shown && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {q.buckets.map((b, i) => (
+                  <BucketChip key={i} index={i} label={b} size="lg" />
+                ))}
+              </div>
+            )}
           </Panel>
-          <div className="grid min-h-0 flex-1 auto-rows-fr gap-3">
-            {q.options.map((opt, i) => {
-              const isCorrect = correct?.has(i);
-              const picks = reveal
-                ? (Object.entries(reveal.results) as [ClassId, { choices: number[] }][]).filter(([, r]) => r.choices.includes(i))
-                : [];
-              return (
-                <div
-                  key={i}
-                  className="flex items-center gap-4 rounded-2xl border px-5 transition-[background-color,border-color,opacity] duration-500"
-                  style={{
-                    borderColor: correct ? (isCorrect ? 'var(--color-good)' : 'var(--color-line)') : 'var(--color-line-strong)',
-                    background: correct ? (isCorrect ? 'rgb(60 203 127 / 0.16)' : 'var(--color-surface)') : 'var(--color-surface-2)',
-                    opacity: correct && !isCorrect ? 0.5 : 1,
-                  }}
-                >
-                  <span
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-xl font-display text-xl font-bold"
-                    style={{
-                      background: correct && isCorrect ? 'var(--color-good)' : 'rgb(0 0 0 / 0.3)',
-                      color: correct && isCorrect ? '#06240f' : 'var(--color-gold)',
-                    }}
-                  >
-                    {correct ? isCorrect ? <Check size={24} strokeWidth={3} /> : <X size={22} /> : LETTERS[i]}
-                  </span>
-                  <span className="flex-1 text-[clamp(1rem,1.45vw,1.65rem)] font-medium leading-snug">{opt}</span>
-                  {picks.length > 0 && (
-                    <span className="flex -space-x-2">
-                      {picks.map(([id]) => (
-                        <ClassIcon key={id} id={id} size={30} />
-                      ))}
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
+          {q.kind === 'sort' ? (
+            <SortBoard view={view} shown={shown} />
+          ) : (
+            <FillBoard view={view} shown={shown} />
+          )}
           {/* Ô dành riêng cho dải mô tả đòn + thẻ kiến thức: không đè lên đáp án */}
           {(reveal || view.phase === 'locked') && (
             <div className="flex min-h-[7.5rem] shrink-0 items-center justify-center">
@@ -327,6 +303,75 @@ function Battle({ view, offset }: { view: ClientView; offset: number }) {
 
 
       {banner}
+    </div>
+  );
+}
+
+/** Danh sách thẻ. Sau khi công bố: nhóm đúng của từng thẻ và các đội xếp đúng. */
+function SortBoard({ view, shown }: { view: ClientView; shown: boolean }) {
+  const q = view.question!;
+  const results = (shown ? Object.entries(view.reveal!.results) : []) as [ClassId, { placements?: (number | null)[] }][];
+  const two = q.items.length > 5;
+  return (
+    <ol className={`grid min-h-0 flex-1 auto-rows-fr gap-2.5 ${two ? 'grid-cols-2' : 'grid-cols-1'}`}>
+      {q.items.map((item, i) => {
+        const sol = q.solution?.[i];
+        const right = shown && sol !== undefined ? results.filter(([, r]) => r.placements?.[i] === sol).map(([id]) => id) : [];
+        return (
+          <li
+            key={i}
+            className="flex min-h-0 items-center gap-3 overflow-hidden rounded-2xl border px-3 py-1.5 transition-[background-color,border-color] duration-500"
+            style={{
+              borderColor: shown && sol !== undefined ? `${bucketColor(sol)}99` : 'var(--color-line-strong)',
+              background: shown && sol !== undefined ? `${bucketColor(sol)}14` : 'var(--color-surface-2)',
+            }}
+          >
+            <span className="tabular grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-black/30 font-display text-lg font-bold text-gold">{i + 1}</span>
+            <div className="min-w-0 flex-1">
+              <div className={`font-medium leading-snug ${two ? 'text-[clamp(0.9rem,1.15vw,1.4rem)]' : 'text-[clamp(1rem,1.4vw,1.6rem)]'}`}>{item}</div>
+              {shown && sol !== undefined && (
+                <div className="rise mt-1 flex flex-wrap items-center gap-2">
+                  <BucketChip index={sol} label={q.buckets[sol]} />
+                  {right.length > 0 && (
+                    <span className="flex items-center gap-0.5" aria-label="Các đội xếp đúng">
+                      {right.map((id) => (
+                        <ClassIcon key={id} id={id} size={22} />
+                      ))}
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** Câu điền từ: trước khi công bố chỉ hiện đội nào đã nộp, sau đó hiện câu trả lời của từng đội. */
+function FillBoard({ view, shown }: { view: ClientView; shown: boolean }) {
+  const results = view.reveal?.results ?? {};
+  return (
+    <div className="grid min-h-0 flex-1 auto-rows-fr grid-cols-2 content-start gap-3">
+      {view.teams
+        .filter((t) => t.alive || results[t.classId])
+        .map((t) => {
+          const r = results[t.classId];
+          const done = view.submitted.includes(t.classId);
+          return (
+            <div key={t.classId} className="flex items-center gap-3 rounded-2xl border border-line bg-surface-2 px-4">
+              <ClassIcon id={t.classId} size={40} />
+              <div className="min-w-0 flex-1">
+                <div className="text-sm text-muted">{CLASS_STYLE[t.classId].short}</div>
+                <div className="truncate font-display text-[clamp(1.1rem,1.6vw,1.9rem)] font-bold">
+                  {shown ? (r?.text ? r.text : <span className="text-faint">không điền</span>) : done ? <span className="text-gold">Đã chốt</span> : <span className="text-faint">Đang nghĩ…</span>}
+                </div>
+              </div>
+              {shown && r?.text && <Verdict ok={r.perfect} size={30} />}
+            </div>
+          );
+        })}
     </div>
   );
 }

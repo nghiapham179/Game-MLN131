@@ -5,19 +5,29 @@
 import { CLASS_IDS, CLASS_BY_ID } from '../../shared/classes';
 import { GAME_CONFIG } from '../../shared/config';
 import type { Answer, ClassId, TeamState } from '../../shared/types';
-import bank from '../data/questions.json';
+import bankJson from '../data/questions.json';
 import { checkEnd, createTeam, onQuestionStart, resolveQuestion } from '../src/game/engine';
+import { gradeQuestion, type QuestionDef } from '../src/game/grade';
+
+const bank = bankJson as unknown as { questions: QuestionDef[] };
 
 const GAMES = Number(process.argv[2]) || 2000;
 type Strategy = 'weakest' | 'strongest' | 'random' | 'auto';
 const STRATEGIES: Strategy[] = ['weakest', 'strongest', 'random', 'auto'];
 const pick = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 
-function botAnswer(team: TeamState, teams: TeamState[], nOptions: number, correct: number[], acc: number, strat: Strategy): Answer {
-  const choices: number[] = [];
-  for (let i = 0; i < nOptions; i++) {
-    const isCorrect = correct.includes(i);
-    if (isCorrect ? Math.random() < acc : Math.random() < (1 - acc) * 0.6) choices.push(i);
+/** Bot xếp ~90% số thẻ, mỗi thẻ đúng với xác suất acc; câu điền từ đúng với xác suất acc × 0.9. */
+function botAnswer(team: TeamState, teams: TeamState[], q: QuestionDef, acc: number, strat: Strategy): Answer {
+  const raw: Pick<Answer, 'placements' | 'text'> = {};
+  if (q.kind === 'sort') {
+    raw.placements = q.items.map((it) => {
+      if (Math.random() > 0.9) return null;
+      if (Math.random() < acc) return it.bucket;
+      const others = q.buckets.map((_, b) => b).filter((b) => b !== it.bucket);
+      return pick(others);
+    });
+  } else {
+    raw.text = Math.random() < acc * 0.9 ? q.answers[0] : Math.random() < 0.7 ? 'sai' : '';
   }
   const foes = teams.filter((t) => t.alive && t.classId !== team.classId);
   let target: ClassId | null = null;
@@ -25,7 +35,7 @@ function botAnswer(team: TeamState, teams: TeamState[], nOptions: number, correc
   if (strat === 'weakest') target = shuffled.sort((a, b) => a.hp - b.hp)[0]?.classId ?? null;
   else if (strat === 'strongest') target = shuffled.sort((a, b) => b.hp - a.hp)[0]?.classId ?? null;
   else if (strat === 'random') target = foes.length ? pick(foes).classId : null;
-  return { choices, target, submittedAt: 0 };
+  return { ...raw, target, submittedAt: 0 };
 }
 
 const wins: Record<string, number> = Object.fromEntries(CLASS_IDS.map((c) => [c, 0]));
@@ -46,11 +56,11 @@ for (let g = 0; g < GAMES; g++) {
 
   for (let qi = 0; qi < qs.length; qi++) {
     const q = qs[qi];
-    const correct = q.options.flatMap((o, i) => (o.correct ? [i] : []));
     teams = onQuestionStart(teams);
     const answers: Partial<Record<ClassId, Answer>> = {};
-    for (const t of teams) if (t.alive) answers[t.classId] = botAnswer(t, teams, q.options.length, correct, acc[t.classId], strat[t.classId]);
-    const r = resolveQuestion(teams, answers, correct, GAME_CONFIG.rounds[q.round], qi + 1);
+    for (const t of teams) if (t.alive) answers[t.classId] = botAnswer(t, teams, q, acc[t.classId], strat[t.classId]);
+    const { graded, correct, round } = gradeQuestion(q, answers, GAME_CONFIG.rounds[q.round]);
+    const r = resolveQuestion(teams, graded, correct, round, qi + 1);
     teams = r.teams;
     const elim = r.result.events.flatMap((e) => (e.type === 'eliminated' ? [e.team] : []));
     if (elim.length && !sawElim) {

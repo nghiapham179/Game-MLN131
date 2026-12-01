@@ -3,7 +3,8 @@
 Game đối kháng 6 đội cho phần thuyết trình **Chương 6 – I. Dân tộc trong thời kỳ quá độ lên CNXH**.
 
 - `content/noi-dung-dan-toc.md`: nội dung thuyết trình (từ slide 153–164) kèm ý nói.
-- `server/data/questions.json`: 12 câu chính, 3 câu dự phòng, 1 câu phân định.
+- `server/data/questions.json`: 12 câu chính (11 câu xếp thẻ + câu chốt điền từ), 3 câu dự phòng, 1 câu phân định. Sửa câu hỏi ngay trong file này; `npm test` sẽ báo nếu sai định dạng.
+- `server/src/game/grade.ts`: chấm câu xếp thẻ và câu điền từ.
 - `shared/classes.ts`, `shared/config.ts`: chỉ số 6 class và sát thương theo vòng.
 
 ## Ba màn hình
@@ -35,7 +36,7 @@ npm start
 ## Kiểm tra
 
 ```powershell
-npm test            # 23 test cho engine tính sát thương
+npm test            # 30 test: engine tính sát thương, chấm bài, định dạng bộ câu hỏi
 npm run simulate    # mô phỏng 2000 ván, in tỉ lệ thắng theo class
 npm run bots        # 6 bot chơi trọn một trận qua socket (cần server đang chạy ở 3001)
 ```
@@ -54,7 +55,7 @@ Gói miễn phí sẽ **ngủ sau 15 phút không dùng** và mất khoảng 30�
 1. Mở `/screen` trên máy chiếu, bật âm thanh bằng nút góc phải dưới.
 2. Các đội quét QR, nhập mã phòng, chọn class.
 3. Trên `/host`: **Bắt đầu** → màn chiếu giới thiệu 6 class → **Vào câu 1**.
-4. Mỗi câu: chờ hết 30 giây (hoặc đủ đội chốt thì tự khoá) → **Công bố đáp án** → chờ màn chiếu diễn đòn và hiện thẻ "Kiến thức" → **Câu tiếp**.
+4. Mỗi câu: hết 30 giây (hoặc đủ đội chốt) thì máy **tự công bố** sau 1,5 giây → chờ màn chiếu diễn đòn và hiện thẻ "Kiến thức" → **Câu tiếp**. Muốn công bố sớm thì bấm **Công bố ngay**. Tắt tự công bố: đặt `autoRevealDelayMs: 0` trong `shared/config.ts`.
 5. Sự cố:
    - Câu có vấn đề: **Câu dự phòng** (còn 3 câu) hoặc **Bỏ qua câu**.
    - Công bố nhầm: **Hoàn tác bước vừa rồi**.
@@ -63,8 +64,11 @@ Gói miễn phí sẽ **ngủ sau 15 phút không dùng** và mất khoảng 30�
 
 ## Luật tóm tắt
 
-- Đúng: mỗi đáp án đúng gây sát thương lên đội mục tiêu (V1: 5, V2: 6, V3: 7 × hệ số class).
-- Sai: mỗi đáp án sai tự mất máu (V1–2: 3, V3: 4).
-- Hoàn hảo (đủ đáp án đúng, không sai): hồi 5 máu.
+- Hai dạng câu, không có trắc nghiệm:
+  - **Xếp thẻ** (câu 1–11): chạm vào nhóm đúng cho từng thẻ. Thẻ để trống không tính.
+  - **Điền từ** (câu 12): gõ từ khoá còn thiếu. Gõ không dấu hoặc sai 1 ký tự vẫn tính.
+- Đúng: xếp đúng hết một câu gây tổng cộng 3 lần sát thương cơ bản lên đội mục tiêu (V1: 5, V2: 6, V3: 7 × hệ số class), chia đều cho từng thẻ. Điền từ đúng: 3 lần sát thương cơ bản.
+- Sai: mỗi thẻ sai tự mất máu theo cùng tỉ lệ (V1–2: 3, V3: 4 cho cả câu). Điền sai: tự mất 1 lần.
+- Hoàn hảo (đúng hết, không sai thẻ nào): hồi 5 máu.
 - Không chọn mục tiêu: tự đánh đội nhiều máu nhất.
 - Còn 1 đội: thắng. Hết 12 câu: nhiều máu nhất thắng. Các đội cuối cùng bị loại cùng lúc: đội bị đánh lố ít hơn thắng. Hoà tuyệt đối: câu phân định.

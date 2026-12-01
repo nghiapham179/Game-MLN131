@@ -1,11 +1,12 @@
-import { Check, Crosshair, Crown, Heart, Lock, Shield, Skull, Sparkles, Swords, X } from 'lucide-react';
+import { BookOpen, Check, Crosshair, Crown, Heart, Lock, Shield, Skull, Sparkles, Swords, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { CLASSES, CLASS_BY_ID } from '../../../shared/classes';
 import { GAME_CONFIG } from '../../../shared/config';
 import type { Ack, ClassId, ClientView } from '../../../shared/types';
+import { BucketChip, PromptText, RulesList, Verdict, bucketColor, fmt } from '../components/question';
 import { ClassIcon, ClassName, ConnectionPill, HpBar, Panel, TimerRing } from '../components/ui';
 import { CLASS_STYLE } from '../lib/classStyle';
-import { LETTERS, useCountdown, useGame } from '../lib/game';
+import { useCountdown, useGame } from '../lib/game';
 
 type Send = (payload: unknown) => Promise<Ack>;
 
@@ -68,8 +69,9 @@ function JoinRoom({ send }: { send: Send }) {
   const [code, setCode] = useState('');
   const { busy, error, run } = useAction(send);
   return (
+    <div className="flex flex-1 flex-col gap-6 py-4">
     <form
-      className="flex flex-1 flex-col justify-center gap-6"
+      className="flex flex-col gap-6"
       onSubmit={(e) => {
         e.preventDefault();
         void run({ type: 'join', code });
@@ -110,6 +112,13 @@ function JoinRoom({ send }: { send: Send }) {
         {busy ? 'Đang vào…' : 'Vào phòng'}
       </button>
     </form>
+      <Panel className="flex flex-col gap-4 p-4">
+        <h2 className="flex items-center gap-2 font-display text-lg font-bold">
+          <BookOpen size={20} className="text-gold" /> Luật chơi
+        </h2>
+        <RulesList compact />
+      </Panel>
+    </div>
   );
 }
 
@@ -207,8 +216,8 @@ function MyClass({ classId, send, canChange = false }: { classId: ClassId; send:
       </Panel>
       <Panel className="p-4 text-sm leading-relaxed text-muted">
         <div className="mb-1 font-semibold text-fg">Cách chơi</div>
-        Mỗi câu có 30 giây. Chọn <b className="text-fg">tất cả</b> đáp án đúng và chọn đội muốn tấn công. Mỗi đáp án đúng gây sát thương, mỗi đáp án sai tự
-        mất máu. Trả lời đủ và không sai câu nào thì được hồi máu.
+        Mỗi câu có 30 giây. Chạm vào <b className="text-fg">nhóm đúng</b> cho từng thẻ (câu chốt thì gõ từ khoá), rồi chọn đội muốn tấn công. Mỗi thẻ đúng là
+        một đòn, mỗi thẻ sai tự mất máu, thẻ để trống không tính. Đúng hết, không sai thẻ nào thì được hồi máu.
       </Panel>
       <div className="mt-auto flex flex-col items-center gap-3 py-4 text-center">
         <span className="pulse-ring h-3 w-3 rounded-full bg-gold" />
@@ -234,29 +243,39 @@ function AnswerForm({ view, offset, send, alive }: { view: ClientView; offset: n
   const me = view.me!;
   const locked = view.phase === 'locked';
   const ms = useCountdown(view.endsAt, offset, view.paused ? view.remainingMs : null);
-  const [choices, setChoices] = useState<number[]>(me.answer?.choices ?? []);
+  const [placements, setPlacements] = useState<(number | null)[]>(() => me.answer?.placements ?? q.items.map(() => null));
+  const [text, setText] = useState(me.answer?.text ?? '');
   const [target, setTarget] = useState<ClassId | null>(me.answer?.target ?? null);
   const { busy, error, run } = useAction(send);
   const submitted = me.answer;
+  const placed = placements.filter((b) => b !== null).length;
+  const hasAnswer = q.kind === 'sort' ? placed > 0 : text.trim().length > 0;
   const dirty =
     !submitted ||
     submitted.target !== target ||
-    submitted.choices.length !== choices.length ||
-    submitted.choices.some((c) => !choices.includes(c));
+    (q.kind === 'sort'
+      ? placements.some((b, i) => (submitted.placements?.[i] ?? null) !== b)
+      : (submitted.text ?? '') !== text.trim());
 
   const foes = view.teams.filter((t) => t.alive && t.classId !== me.classId);
-  const toggle = (i: number) => setChoices((c) => (c.includes(i) ? c.filter((x) => x !== i) : [...c, i]));
+  const place = (item: number, bucket: number) =>
+    setPlacements((cur) => cur.map((b, i) => (i === item ? (b === bucket ? null : bucket) : b)));
+  const submit = () => void run(q.kind === 'sort' ? { type: 'answer', placements, target } : { type: 'answer', text: text.trim(), target });
 
   return (
     <div className="flex flex-1 flex-col gap-4">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <div className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
-            Câu {q.number}/{q.total} · Vòng {q.round}
+            Câu {q.number}/{q.total} · Vòng {q.round} · {q.kind === 'sort' ? 'Xếp thẻ' : 'Điền từ'}
           </div>
-          <h2 className="mt-1 text-lg font-bold leading-snug">{q.prompt}</h2>
+          <h2 className="mt-1 text-lg font-bold leading-snug">
+            <PromptText prompt={q.prompt} />
+          </h2>
           <div className="mt-1 text-sm text-muted">
-            Có {q.correctCount} đáp án đúng · đúng gây {q.hit} · sai tự mất {q.wrong}
+            {q.kind === 'sort'
+              ? `Mỗi thẻ đúng gây ${fmt(q.hit)} · thẻ sai tự mất ${fmt(q.wrong)} · để trống không tính`
+              : `Điền đúng gây ${fmt(q.hit)} · sai tự mất ${fmt(q.wrong)} · gõ không dấu vẫn được`}
           </div>
         </div>
         <TimerRing ms={locked ? 0 : ms} total={GAME_CONFIG.answerSeconds * 1000} size={60} paused={view.paused} />
@@ -268,32 +287,71 @@ function AnswerForm({ view, offset, send, alive }: { view: ClientView; offset: n
         </div>
       )}
 
-      <div className="flex flex-col gap-2.5" role="group" aria-label="Các đáp án">
-        {q.options.map((opt, i) => {
-          const on = choices.includes(i);
-          return (
-            <button
-              key={i}
-              disabled={locked}
-              aria-pressed={on}
-              onClick={() => toggle(i)}
-              className="press flex min-h-14 items-center gap-3 rounded-2xl border px-3 py-3 text-left"
-              style={{
-                borderColor: on ? 'var(--color-gold)' : 'var(--color-line-strong)',
-                background: on ? 'rgb(245 184 61 / 0.14)' : 'var(--color-surface)',
-              }}
-            >
-              <span
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-lg font-display font-bold transition-[background-color,color] duration-150"
-                style={{ background: on ? 'var(--color-gold)' : 'rgb(0 0 0 / 0.3)', color: on ? 'var(--color-on-gold)' : 'var(--color-gold)' }}
+      {q.kind === 'sort' ? (
+        <ol className="flex flex-col gap-2.5" aria-label="Các thẻ cần xếp">
+          {q.items.map((item, i) => {
+            const cur = placements[i];
+            return (
+              <li
+                key={i}
+                className="rounded-2xl border bg-surface p-3 transition-[border-color] duration-200"
+                style={{ borderColor: cur === null ? 'var(--color-line-strong)' : `${bucketColor(cur)}aa` }}
               >
-                {on ? <Check size={20} strokeWidth={3} /> : LETTERS[i]}
-              </span>
-              <span className="flex-1 leading-snug">{opt}</span>
-            </button>
-          );
-        })}
-      </div>
+                <p className="mb-2 leading-snug">
+                  <span className="tabular mr-1.5 font-display font-bold text-faint">{i + 1}.</span>
+                  {item}
+                </p>
+                <div
+                  className={q.buckets.length <= 3 ? 'grid gap-1.5' : 'flex flex-wrap gap-1.5'}
+                  style={q.buckets.length <= 3 ? { gridTemplateColumns: `repeat(${q.buckets.length}, minmax(0, 1fr))` } : undefined}
+                  role="radiogroup"
+                  aria-label={`Nhóm cho thẻ ${i + 1}`}
+                >
+                  {q.buckets.map((name, b) => {
+                    const on = cur === b;
+                    const c = bucketColor(b);
+                    return (
+                      <button
+                        key={b}
+                        type="button"
+                        role="radio"
+                        aria-checked={on}
+                        disabled={locked}
+                        onClick={() => place(i, b)}
+                        className="press flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-center text-sm font-semibold leading-tight transition-[background-color,border-color,color] duration-150"
+                        style={{
+                          borderColor: on ? c : 'var(--color-line-strong)',
+                          background: on ? `${c}2e` : 'transparent',
+                          color: on ? c : 'var(--color-muted)',
+                        }}
+                      >
+                        {on ? <Check size={16} strokeWidth={3} className="shrink-0" /> : <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: c }} />}
+                        {name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      ) : (
+        <label className="flex flex-col gap-2">
+          <span className="text-sm font-semibold">Từ còn thiếu</span>
+          <input
+            className="h-14 rounded-2xl border border-line-strong bg-surface px-4 text-xl font-semibold outline-none focus:border-gold"
+            value={text}
+            onChange={(e) => setText(e.target.value.slice(0, 60))}
+            disabled={locked}
+            autoComplete="off"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="done"
+            placeholder="Gõ từ khoá…"
+          />
+        </label>
+      )}
 
       {alive && (
         <div>
@@ -305,7 +363,7 @@ function AnswerForm({ view, offset, send, alive }: { view: ClientView; offset: n
               disabled={locked}
               onClick={() => setTarget(null)}
               aria-pressed={target === null}
-              className="press col-span-2 rounded-xl border px-3 py-2.5 text-sm"
+              className="press col-span-2 min-h-11 rounded-xl border px-3 py-2.5 text-sm"
               style={{
                 borderColor: target === null ? 'var(--color-gold)' : 'var(--color-line)',
                 background: target === null ? 'rgb(245 184 61 / 0.12)' : 'transparent',
@@ -322,7 +380,7 @@ function AnswerForm({ view, offset, send, alive }: { view: ClientView; offset: n
                   disabled={locked}
                   onClick={() => setTarget(t.classId)}
                   aria-pressed={on}
-                  className="press flex items-center gap-2 rounded-xl border p-2 text-left"
+                  className="press flex min-h-11 items-center gap-2 rounded-xl border p-2 text-left"
                   style={{ borderColor: on ? st.color : 'var(--color-line)', background: on ? st.soft : 'var(--color-surface)' }}
                 >
                   <ClassIcon id={t.classId} size={30} />
@@ -355,16 +413,23 @@ function AnswerForm({ view, offset, send, alive }: { view: ClientView; offset: n
           </div>
         ) : (
           <button
-            disabled={busy || choices.length === 0 || !dirty}
-            onClick={() => void run({ type: 'answer', choices, target })}
+            disabled={busy || !hasAnswer || !dirty}
+            onClick={submit}
             className="press h-14 w-full rounded-2xl font-display text-xl font-bold"
             style={{
               background: submitted && !dirty ? 'var(--color-good)' : 'var(--color-gold)',
               color: submitted && !dirty ? '#06240f' : 'var(--color-on-gold)',
-              opacity: 1,
             }}
           >
-            {busy ? 'Đang gửi…' : submitted && !dirty ? 'Đã chốt · sửa được đến hết giờ' : submitted ? 'Cập nhật đáp án' : `Chốt ${choices.length || ''} đáp án`}
+            {busy
+              ? 'Đang gửi…'
+              : submitted && !dirty
+                ? 'Đã chốt · sửa được đến hết giờ'
+                : submitted
+                  ? 'Cập nhật bài'
+                  : q.kind === 'sort'
+                    ? `Chốt ${placed}/${q.items.length} thẻ`
+                    : 'Chốt câu trả lời'}
           </button>
         )}
       </div>
@@ -401,11 +466,13 @@ function MyResult({ view, classId }: { view: ClientView; classId: ClassId }) {
             <div className="flex items-center justify-center gap-2 font-display text-2xl font-bold text-good">
               <Sparkles /> Hoàn hảo!
             </div>
-          ) : (
+          ) : q.kind === 'sort' ? (
             <div className="font-display text-2xl font-bold">
-              Đúng {res.correctCount}/{r.correct.length}
+              Xếp đúng {res.correctCount}/{q.items.length}
               {res.wrongCount > 0 && <span className="text-bad"> · sai {res.wrongCount}</span>}
             </div>
+          ) : (
+            <div className="font-display text-2xl font-bold">{res.answered ? <span className="text-bad">Chưa đúng</span> : 'Chưa điền'}</div>
           )}
           {!res.answered && <div className="text-muted">Đội bạn không nộp bài câu này.</div>}
           <div className="grid grid-cols-3 gap-2 text-sm">
@@ -431,19 +498,38 @@ function MyResult({ view, classId }: { view: ClientView; classId: ClassId }) {
         <Panel className="p-4 text-center text-muted">Đội bạn không còn trong trận. Cùng xem đáp án nhé!</Panel>
       )}
 
-      <Panel className="flex flex-col gap-2 p-4">
-        <div className="text-sm font-semibold text-gold">Đáp án đúng</div>
-        {q.options.map((opt, i) =>
-          r.correct.includes(i) ? (
-            <div key={i} className="flex gap-2 text-sm leading-snug">
-              <Check size={18} className="mt-0.5 shrink-0 text-good" />
-              <span>
-                <b>{LETTERS[i]}.</b> {opt}
-              </span>
-            </div>
-          ) : null,
+      <Panel className="flex flex-col gap-2.5 p-4">
+        <div className="text-sm font-semibold text-gold">Đáp án</div>
+        {q.kind === 'sort' ? (
+          q.items.map((item, i) => {
+            const sol = q.solution?.[i] ?? 0;
+            const mine = res?.placements?.[i] ?? null;
+            return (
+              <div key={i} className="flex gap-2 text-sm leading-snug">
+                {mine === null ? <span className="w-5 shrink-0 text-center text-faint">–</span> : <Verdict ok={mine === sol} size={18} />}
+                <div className="min-w-0 flex-1">
+                  <div>{item}</div>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                    <BucketChip index={sol} label={q.buckets[sol]} size="sm" />
+                    {mine !== null && mine !== sol && <span className="text-xs text-faint line-through">{q.buckets[mine]}</span>}
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        ) : (
+          <div className="flex flex-col gap-2 text-sm">
+            <p className="leading-snug">
+              <PromptText prompt={q.prompt} answer={q.fillAnswer} />
+            </p>
+            {res?.text && (
+              <div className="flex items-center gap-2 text-muted">
+                <Verdict ok={res.perfect} size={18} /> Đội bạn điền: <span className="font-semibold text-fg">{res.text}</span>
+              </div>
+            )}
+          </div>
         )}
-        <p className="mt-2 border-t border-line pt-2 text-sm text-muted">{r.explain}</p>
+        <p className="mt-1 border-t border-line pt-2 text-sm text-muted">{r.explain}</p>
       </Panel>
     </div>
   );

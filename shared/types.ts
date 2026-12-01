@@ -28,10 +28,26 @@ export interface TeamState {
   stats: { dealt: number; taken: number; perfect: number };
 }
 
+/** sort: xếp từng thẻ vào đúng nhóm. fill: điền từ khoá còn thiếu. */
+export type QuestionKind = 'sort' | 'fill';
+
+/** Bài nộp của một đội. */
 export interface Answer {
-  choices: number[];
+  /** Câu xếp thẻ: nhóm đội chọn cho từng thẻ (null = chưa xếp). */
+  placements?: (number | null)[];
+  /** Câu điền từ. */
+  text?: string;
   target: ClassId | null;
   submittedAt: number;
+}
+
+/**
+ * Bài đã chấm, quy về các "ý": ý nằm trong `correct` là một đòn đánh, ý ngoài `correct` là tự mất máu.
+ * Câu xếp thẻ: ý i = thẻ i xếp đúng, ý n+i = thẻ i xếp sai. Câu điền từ: đúng = mọi ý đúng, sai = 1 ý sai.
+ */
+export interface GradedAnswer {
+  choices: number[];
+  target: ClassId | null;
 }
 
 export type RevealEvent =
@@ -61,6 +77,9 @@ export interface TeamResult {
   correctCount: number;
   wrongCount: number;
   perfect: boolean;
+  /** Bài gốc, để màn chiếu và điện thoại hiện lại. */
+  placements?: (number | null)[];
+  text?: string;
 }
 
 export interface RevealResult {
@@ -78,13 +97,18 @@ export interface PublicQuestion {
   total: number;
   round: number;
   roundTitle: string;
+  kind: QuestionKind;
+  /** Câu điền từ: chỗ trống viết là ___ */
   prompt: string;
-  options: string[];
-  correctCount: number;
-  /** Chỉ gửi cho người dẫn. */
-  correct?: number[];
+  /** Câu xếp thẻ: tên các nhóm và nội dung các thẻ (đã xáo). */
+  buckets: string[];
+  items: string[];
+  /** Sát thương mỗi thẻ đúng / mỗi thẻ sai (câu điền từ: cả câu). */
   hit: number;
   wrong: number;
+  /** Đáp án: chỉ gửi cho người dẫn, hoặc cho mọi người sau khi công bố. */
+  solution?: number[];
+  fillAnswer?: string;
 }
 
 export interface TiebreakPublic {

@@ -14,16 +14,15 @@ import type {
   Role,
   TeamState,
 } from '../../../shared/types';
-import bank from '../../data/questions.json';
+import bankJson from '../../data/questions.json';
 import { checkEnd, createTeam, onQuestionStart, rank, resolveQuestion, resolveTiebreak, type EndCheck } from './engine';
+import { FILL_WEIGHT, gradeQuestion, prepareQuestion, unitDamage, type QuestionDef } from './grade';
 
-interface QuestionDef {
-  id: string;
-  round: number;
-  prompt: string;
-  options: { text: string; correct: boolean }[];
-  explain: string;
-}
+const bank = bankJson as unknown as {
+  questions: QuestionDef[];
+  backups: QuestionDef[];
+  tiebreak: { prompt: string; answer: number; unit: string; explain: string };
+};
 
 interface TiebreakState {
   contenders: ClassId[];
@@ -70,7 +69,7 @@ export type PlayerAction =
   | { type: 'join'; code: string }
   | { type: 'pick'; classId: ClassId }
   | { type: 'release' }
-  | { type: 'answer'; choices: number[]; target: ClassId | null }
+  | { type: 'answer'; placements?: (number | null)[]; text?: string; target: ClassId | null }
   | { type: 'tiebreak'; value: number };
 
 const UNDO_LIMIT = 5;
@@ -85,7 +84,7 @@ function shuffle<T>(arr: T[]): T[] {
   }
   return a;
 }
-const withShuffledOptions = (q: QuestionDef): QuestionDef => ({ ...q, options: shuffle(q.options) });
+const prepare = (q: QuestionDef): QuestionDef => prepareQuestion(q, shuffle);
 const randomCode = () => String(Math.floor(1000 + Math.random() * 9000));
 const clone = <T>(v: T): T => structuredClone(v);
 
@@ -179,10 +178,30 @@ export class Room {
       this.s.phase = 'locked';
       this.s.endsAt = null;
       this.changed();
+      this.scheduleAutoReveal();
     } else if (this.s.phase === 'tiebreak' && this.s.tiebreak) {
       this.s.tiebreak.endsAt = null;
       this.changed();
+      this.scheduleAutoReveal();
     }
+  }
+
+  /**
+   * Tự công bố sau một nhịp ngắn. Dùng chung `this.timer`, nên mọi thao tác gọi
+   * clearTimer/rearmTimer (công bố tay, gia hạn, thay câu, hoàn tác, chơi lại) đều huỷ nó.
+   */
+  private scheduleAutoReveal() {
+    const delay = GAME_CONFIG.autoRevealDelayMs;
+    if (!delay) return;
+    this.clearTimer();
+    const qIndex = this.s.qIndex;
+    this.timer = setTimeout(() => {
+      this.timer = null;
+      const s = this.s;
+      if (s.qIndex !== qIndex) return;
+      if (s.phase === 'locked') this.revealQuestion();
+      else if (s.phase === 'tiebreak' && s.tiebreak && !s.tiebreak.revealed && s.tiebreak.endsAt === null) this.revealTiebreak();
+    }, delay);
   }
 
   // ---------- truy vấn ----------
@@ -257,14 +276,27 @@ export class Room {
         if (!me) return fail('Bạn chưa chọn đội');
         if (s.phase !== 'question') return fail('Đã hết giờ trả lời');
         const q = this.currentQuestion()!;
-        const choices = [...new Set((a.choices ?? []).filter((c) => Number.isInteger(c) && c >= 0 && c < q.options.length))];
         const target = a.target && CLASS_IDS.includes(a.target) ? a.target : null;
-        s.answers[me] = { choices, target, submittedAt: Date.now() };
+        if (q.kind === 'sort') {
+          const raw = Array.isArray(a.placements) ? a.placements : [];
+          const placements = q.items.map((_, i) => {
+            const b = raw[i];
+            return typeof b === 'number' && Number.isInteger(b) && b >= 0 && b < q.buckets.length ? b : null;
+          });
+          if (placements.every((b) => b === null)) return fail('Hãy xếp ít nhất một thẻ');
+          s.answers[me] = { placements, target, submittedAt: Date.now() };
+        } else {
+          const text = String(a.text ?? '').trim().slice(0, 60);
+          if (!text) return fail('Hãy nhập câu trả lời');
+          s.answers[me] = { text, target, submittedAt: Date.now() };
+        }
         const alive = this.aliveIds();
         if (alive.length > 0 && alive.every((id) => s.answers[id])) {
           s.phase = 'locked';
           s.endsAt = null;
-          this.clearTimer();
+          this.changed();
+          this.scheduleAutoReveal();
+          return ok;
         }
         this.changed();
         return ok;
@@ -280,7 +312,9 @@ export class Room {
         tb.guesses[me] = { value, submittedAt: Date.now() };
         if (tb.contenders.every((id) => tb.guesses[id])) {
           tb.endsAt = null;
-          this.clearTimer();
+          this.changed();
+          this.scheduleAutoReveal();
+          return ok;
         }
         this.changed();
         return ok;
@@ -297,7 +331,7 @@ export class Room {
         const ids = CLASS_IDS.filter((id) => s.claims[id]);
         if (ids.length < 2) return fail('Cần ít nhất 2 đội');
         s.teams = ids.map(createTeam);
-        s.questions = (bank.questions as QuestionDef[]).map(withShuffledOptions);
+        s.questions = bank.questions.map(prepare);
         s.backupsUsed = 0;
         s.qIndex = -1;
         s.phase = 'intro';
@@ -345,10 +379,10 @@ export class Room {
       }
       case 'swapBackup': {
         if (s.phase !== 'question' && s.phase !== 'locked') return fail('Chỉ thay câu khi chưa công bố');
-        const backup = (bank.backups as QuestionDef[])[s.backupsUsed];
+        const backup = bank.backups[s.backupsUsed];
         if (!backup) return fail('Hết câu dự phòng');
         s.backupsUsed++;
-        s.questions[s.qIndex] = withShuffledOptions(backup);
+        s.questions[s.qIndex] = prepare(backup);
         return this.startQuestion(s.qIndex);
       }
       case 'skip': {
@@ -433,8 +467,13 @@ export class Room {
     s.endsAt = null;
     s.paused = false;
     this.pushUndo();
-    const correct = q.options.flatMap((o, i) => (o.correct ? [i] : []));
-    const { teams, result, rawHp } = resolveQuestion(s.teams, s.answers, correct, this.roundOf(q), s.qIndex + 1);
+    const { graded, correct, round } = gradeQuestion(q, s.answers, this.roundOf(q));
+    const { teams, result, rawHp } = resolveQuestion(s.teams, graded, correct, round, s.qIndex + 1);
+    for (const [id, r] of Object.entries(result.results) as [ClassId, NonNullable<RevealResult['results'][ClassId]>][]) {
+      const raw = s.answers[id];
+      if (raw?.placements) r.placements = raw.placements;
+      if (raw?.text !== undefined) r.text = raw.text;
+    }
     s.teams = teams;
     s.reveal = { ...result, explain: q.explain };
     const eliminatedNow = result.events.flatMap((e) => (e.type === 'eliminated' ? [e.team] : []));
@@ -490,24 +529,30 @@ export class Room {
     const q = this.currentQuestion();
     const showQuestion = q && ['question', 'locked', 'reveal'].includes(s.phase);
     const round = q ? this.roundOf(q) : null;
-    const correct = q ? q.options.flatMap((o, i) => (o.correct ? [i] : [])) : [];
+    const showSolution = role === 'host' || s.phase === 'reveal';
+    const oneDecimal = (n: number) => Math.round(n * 10) / 10;
 
-    const question: PublicQuestion | null =
-      showQuestion && q && round
-        ? {
-            id: q.id,
-            number: s.qIndex + 1,
-            total: s.questions.length,
-            round: q.round,
-            roundTitle: round.title,
-            prompt: q.prompt,
-            options: q.options.map((o) => o.text),
-            correctCount: correct.length,
-            hit: round.hit,
-            wrong: round.wrong,
-            ...(role === 'host' ? { correct } : {}),
-          }
-        : null;
+    let question: PublicQuestion | null = null;
+    if (showQuestion && q && round) {
+      const unit = unitDamage(q, round);
+      question = {
+        id: q.id,
+        number: s.qIndex + 1,
+        total: s.questions.length,
+        round: q.round,
+        roundTitle: round.title,
+        kind: q.kind,
+        prompt: q.prompt,
+        buckets: q.kind === 'sort' ? q.buckets : [],
+        items: q.kind === 'sort' ? q.items.map((it) => it.text) : [],
+        hit: oneDecimal(q.kind === 'fill' ? unit.hit * FILL_WEIGHT : unit.hit),
+        wrong: oneDecimal(unit.wrong),
+      };
+      if (showSolution) {
+        if (q.kind === 'sort') question.solution = q.items.map((it) => it.bucket);
+        else question.fillAnswer = q.answers[0];
+      }
+    }
 
     const tb = s.tiebreak;
     const connected = CLASS_IDS.filter((id) => {
@@ -551,7 +596,7 @@ export class Room {
     if (role === 'screen' || role === 'host') view.roomCode = s.roomCode;
     if (role === 'host') {
       view.host = {
-        backupsLeft: (bank.backups as QuestionDef[]).length - s.backupsUsed,
+        backupsLeft: bank.backups.length - s.backupsUsed,
         canUndo: this.undo.length > 0,
         questionCount: s.questions.length || bank.questions.length,
       };

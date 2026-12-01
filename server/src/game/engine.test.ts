@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Answer, ClassId, RevealEvent, TeamState } from '../../../shared/types';
+import type { GradedAnswer, ClassId, RevealEvent, TeamState } from '../../../shared/types';
 import { checkEnd, createTeam, onQuestionStart, pickAutoTarget, rank, resolveQuestion, resolveTiebreak } from './engine';
 
 const R = { hit: 10, wrong: 4 };
@@ -11,8 +11,8 @@ function teams(...ids: ClassId[]): TeamState[] {
 function setHp(ts: TeamState[], id: ClassId, hp: number) {
   ts.find((t) => t.classId === id)!.hp = hp;
 }
-function ans(choices: number[], target: ClassId | null = null): Answer {
-  return { choices, target, submittedAt: 0 };
+function ans(choices: number[], target: ClassId | null = null): GradedAnswer {
+  return { choices, target };
 }
 const hp = (ts: TeamState[], id: ClassId) => ts.find((t) => t.classId === id)!.hp;
 const evs = (events: RevealEvent[], type: RevealEvent['type']) => events.filter((e) => e.type === type);

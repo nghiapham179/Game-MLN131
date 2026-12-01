@@ -1,7 +1,7 @@
 import { CLASS_BY_ID, CLASS_IDS } from '../../../shared/classes';
 import { GAME_CONFIG, type GameConfig } from '../../../shared/config';
 import type {
-  Answer,
+  GradedAnswer,
   ClassId,
   RankRow,
   RevealEvent,
@@ -53,7 +53,7 @@ interface PendingHit {
  */
 export function resolveQuestion(
   teams: TeamState[],
-  answers: Partial<Record<ClassId, Answer>>,
+  answers: Partial<Record<ClassId, GradedAnswer>>,
   correct: number[],
   round: { hit: number; wrong: number },
   questionNumber: number,
@@ -161,7 +161,7 @@ export function resolveQuestion(
   for (const t of alive) {
     const r = results[t.classId]!;
     if (r.wrongCount > 0) {
-      const amount = r.wrongCount * round.wrong;
+      const amount = Math.round(r.wrongCount * round.wrong);
       add(damage, t.classId, amount);
       selfEvents.push({ type: 'self', team: t.classId, amount, wrong: r.wrongCount });
     }

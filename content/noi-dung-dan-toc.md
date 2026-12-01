@@ -77,6 +77,6 @@ Thời lượng gợi ý: thuyết trình khoảng 8 phút, sau đó chơi game 
 ---
 
 ## Chuyển sang game
-> "Sáu đội hôm nay mang tên sáu khái niệm vừa học: Bình Đẳng, Tự Quyết, Liên Hiệp Công Nhân, Xu Hướng Tách Ra, Xu Hướng Liên Hiệp và Ý Thức Tộc Người. Mỗi đội có máu và kỹ năng riêng, đúng với ý nghĩa của khái niệm đó. Trả lời đúng để tấn công, trả lời sai thì tự mất máu."
+> "Sáu đội hôm nay mang tên sáu khái niệm vừa học: Bình Đẳng, Tự Quyết, Liên Hiệp Công Nhân, Xu Hướng Tách Ra, Xu Hướng Liên Hiệp và Ý Thức Tộc Người. Mỗi đội có máu và kỹ năng riêng, đúng với ý nghĩa của khái niệm đó. Không có câu trắc nghiệm: mỗi câu các đội xếp từng thẻ vào đúng nhóm, câu cuối thì điền từ khoá. Thẻ xếp đúng là một đòn tấn công, thẻ xếp sai thì tự mất máu, không chắc thì để trống."
 
 Khi kết thúc game, chốt lại: *đội thắng là đội trụ lại, nhưng bài học của chương này là các dân tộc không đánh nhau mà bình đẳng, đoàn kết, giúp nhau cùng phát triển.*

@@ -4,7 +4,8 @@ import { CLASSES, CLASS_BY_ID } from '../../../shared/classes';
 import type { Ack, ClientView } from '../../../shared/types';
 import { Brand, ClassIcon, ConnectionPill, HpBar, Panel } from '../components/ui';
 import { CLASS_STYLE } from '../lib/classStyle';
-import { LETTERS, useCountdown, useGame } from '../lib/game';
+import { BucketChip, PromptText } from '../components/question';
+import { useCountdown, useGame } from '../lib/game';
 
 const KEY_STORE = 'mln131-host-key';
 
@@ -180,16 +181,29 @@ function HostBody({ view, offset, send }: { view: ClientView; offset: number; se
           <div className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">
             Vòng {q.round} · {q.roundTitle}
           </div>
-          <div className="font-semibold leading-snug">{q.prompt}</div>
-          {q.options.map((o, i) => {
-            const ok = q.correct?.includes(i);
-            return (
-              <div key={i} className="flex gap-2 text-sm leading-snug" style={{ color: ok ? 'var(--color-good)' : 'var(--color-muted)' }}>
-                <span className="w-5 shrink-0 font-bold">{ok ? <Check size={16} className="mt-0.5" /> : LETTERS[i]}</span>
-                <span>{o}</span>
-              </div>
-            );
-          })}
+          <div className="font-semibold leading-snug">
+            <PromptText prompt={q.prompt} answer={q.fillAnswer} />
+          </div>
+          {q.kind === 'sort' ? (
+            q.items.map((item, i) => {
+              const b = q.solution?.[i] ?? 0;
+              return (
+                <div key={i} className="flex flex-col gap-1 border-t border-line pt-2 text-sm leading-snug">
+                  <span className="text-muted">
+                    <b className="tabular text-faint">{i + 1}.</b> {item}
+                  </span>
+                  <span>
+                    <BucketChip index={b} label={q.buckets[b]} size="sm" />
+                  </span>
+                </div>
+              );
+            })
+          ) : (
+            <p className="text-sm leading-snug text-good">
+              <Check size={16} className="mr-1 inline align-[-3px]" />
+              Đáp án: <b>{q.fillAnswer}</b> <span className="text-muted">(gõ không dấu hoặc sai 1 ký tự vẫn tính)</span>
+            </p>
+          )}
           {view.reveal && <p className="mt-1 border-t border-line pt-2 text-sm text-muted">{view.reveal.explain}</p>}
         </Panel>
       )}
@@ -305,10 +319,11 @@ function primaryAction(v: ClientView): { label: string; action: unknown; hint?: 
       return { label: 'Vào câu 1', action: { type: 'next' } };
     case 'question': {
       const alive = v.teams.filter((t) => t.alive).length;
-      return { label: 'Công bố ngay', action: { type: 'reveal' }, hint: `${v.submitted.filter((id) => v.teams.find((t) => t.classId === id)?.alive).length}/${alive} đội đã chốt` };
+      const done = v.submitted.filter((id) => v.teams.find((t) => t.classId === id)?.alive).length;
+      return { label: 'Công bố ngay', action: { type: 'reveal' }, hint: `${done}/${alive} đội đã chốt. Hết giờ hoặc đủ đội chốt thì máy tự công bố.` };
     }
     case 'locked':
-      return { label: 'Công bố đáp án', action: { type: 'reveal' } };
+      return { label: 'Công bố đáp án', action: { type: 'reveal' }, hint: 'Máy sẽ tự công bố trong giây lát. Nếu vừa hoàn tác thì bấm để công bố lại.' };
     case 'reveal': {
       const last = v.question && v.question.number >= v.question.total;
       const alive = v.teams.filter((t) => t.alive).length;
