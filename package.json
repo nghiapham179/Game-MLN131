@@ -12,6 +12,7 @@
     "test": "vitest run",
     "simulate": "tsx server/scripts/simulate.ts",
     "bots": "tsx server/scripts/bots.ts",
+    "e2e": "tsx server/scripts/e2e.ts",
     "typecheck": "tsc --noEmit"
   },
   "engines": {

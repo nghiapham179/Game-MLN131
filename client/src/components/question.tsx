@@ -31,9 +31,11 @@ export function PromptText({ prompt, answer, blankClass = '' }: { prompt: string
   );
 }
 
-export function BucketChip({ index, label, size = 'md' }: { index: number; label: string; size?: 'sm' | 'md' | 'lg' }) {
+export function BucketChip({ index, label, size = 'md' }: { index: number; label: string; size?: 'sm' | 'md' | 'lg' | 'em' }) {
   const c = bucketColor(index);
-  const pad = size === 'lg' ? 'px-4 py-1.5 text-[clamp(0.95rem,1.2vw,1.35rem)]' : size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-2.5 py-1 text-sm';
+  // 'em': cỡ theo chữ của phần tử cha (dùng khi bảng thẻ tự thu nhỏ cho vừa màn chiếu)
+  const pad =
+    size === 'lg' ? 'px-4 py-1.5 text-[clamp(0.95rem,1.2vw,1.35rem)]' : size === 'sm' ? 'px-2 py-0.5 text-xs' : size === 'em' ? 'px-[0.6em] py-[0.15em] text-[0.85em]' : 'px-2.5 py-1 text-sm';
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full border font-semibold ${pad}`} style={{ borderColor: `${c}99`, background: `${c}22`, color: c }}>
       <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: c }} />

@@ -254,8 +254,15 @@ export class Room {
       }
       case 'pick': {
         if (!s.joined.includes(token)) return fail('Chưa nhập mã phòng');
-        if (s.phase !== 'lobby') return fail('Trận đã bắt đầu, không đổi đội được');
         if (!CLASS_IDS.includes(a.classId)) return fail('Class không tồn tại');
+        if (s.phase !== 'lobby') {
+          // Giữa trận chỉ được nhận lại một đội đang thi đấu mà chưa có máy (sau khi người dẫn gỡ máy cũ).
+          if (this.classOf(token) || !s.teams.some((t) => t.classId === a.classId)) return fail('Trận đã bắt đầu, không đổi đội được');
+          if (s.claims[a.classId]) return fail('Đội này đã có người nhận');
+          s.claims[a.classId] = token;
+          this.changed();
+          return ok;
+        }
         const owner = s.claims[a.classId];
         if (owner && owner !== token) return fail('Đội này đã có người nhận');
         const mine = this.classOf(token);
@@ -320,6 +327,7 @@ export class Room {
         return ok;
       }
     }
+    return fail('Yêu cầu không hợp lệ');
   }
 
   // ---------- người dẫn ----------
@@ -435,6 +443,7 @@ export class Room {
         return ok;
       }
     }
+    return fail('Yêu cầu không hợp lệ');
   }
 
   private pushUndo() {

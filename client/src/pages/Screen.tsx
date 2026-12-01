@@ -1,6 +1,6 @@
 import { BookOpen, Check, Crown, Lightbulb, Shield, Swords, Volume2, VolumeX, X } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { CLASSES, CLASS_BY_ID } from '../../../shared/classes';
 import { GAME_CONFIG } from '../../../shared/config';
 import type { ClassId, ClientView, RevealEvent, TeamState } from '../../../shared/types';
@@ -127,54 +127,44 @@ function Lobby({ view }: { view: ClientView }) {
 
 function Intro({ view }: { view: ClientView }) {
   const ids = view.teams.map((t) => t.classId);
+  // Cỡ chữ theo cả chiều rộng lẫn chiều cao để vừa máy chiếu 1280×720 / 1366×768 mà không cắt thẻ.
   return (
-    <div className="flex flex-1 flex-col gap-6 p-[2.5vw]">
+    <div className="flex min-h-0 flex-1 flex-col gap-[2vh] p-[2.5vw]">
       <div className="flex items-end justify-between">
         <div>
           <div className="text-sm uppercase tracking-[0.18em] text-gold">Ôn bài trước khi vào trận</div>
-          <h1 className="font-display text-[clamp(2rem,3.4vw,3.6rem)] font-bold">Sáu đội · sáu khái niệm Mác – Lênin</h1>
+          <h1 className="font-display text-[clamp(1.5rem,min(3.4vw,5.5vh),3.6rem)] font-bold">Sáu đội · sáu khái niệm Mác – Lênin</h1>
         </div>
         <Brand compact />
       </div>
-      <div className="grid flex-1 grid-cols-3 grid-rows-2 gap-4">
+      <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-[min(1vw,1.6vh)]">
         {CLASSES.filter((c) => ids.includes(c.id)).map((c, i) => (
           <div
             key={c.id}
-            className="rise flex flex-col gap-3 rounded-2xl border bg-surface p-5"
+            className="rise flex min-h-0 flex-col gap-[1.2vh] overflow-hidden rounded-2xl border bg-surface p-[min(1.3vw,2.2vh)]"
             style={{ animationDelay: `${i * 80}ms`, borderColor: `${CLASS_STYLE[c.id].color}66` }}
           >
             <div className="flex items-center gap-3">
-              <ClassIcon id={c.id} size={52} />
-              <div>
-                <div className="font-display text-2xl font-bold" style={{ color: CLASS_STYLE[c.id].color }}>
+              <ClassIcon id={c.id} size={Math.round(Math.min(window.innerHeight * 0.06, 52))} />
+              <div className="min-w-0">
+                <div className="font-display text-[clamp(1.05rem,min(1.7vw,3.2vh),1.8rem)] font-bold leading-tight" style={{ color: CLASS_STYLE[c.id].color }}>
                   {c.name}
                 </div>
-                <div className="text-sm text-muted">{c.concept}</div>
+                <div className="text-[clamp(0.75rem,min(0.95vw,1.8vh),1rem)] text-muted">{c.concept}</div>
               </div>
             </div>
-            <p className="text-[clamp(1.05rem,1.35vw,1.5rem)] leading-snug">{c.definition}</p>
-            <div className="mt-auto flex flex-wrap gap-2 text-sm">
-              <Stat label="Máu" value={c.hp} />
-              <Stat label="Sát thương" value={`×${c.dmgMult}`} />
-              <Stat label="Vai trò" value={c.role} />
+            <p className="text-[clamp(0.85rem,min(1.25vw,2.3vh),1.5rem)] leading-snug">{c.definition}</p>
+            <div className="tabular mt-auto text-[clamp(0.75rem,min(0.95vw,1.8vh),1rem)] text-muted">
+              <span className="font-semibold text-fg">{c.hp}</span> máu · sát thương <span className="font-semibold text-fg">×{c.dmgMult}</span> · {c.role}
             </div>
-            <div className="rounded-xl bg-black/25 p-3">
-              <div className="font-semibold text-gold">{c.passive.name}</div>
-              <div className="text-sm text-muted">{c.passive.desc}</div>
+            <div className="rounded-xl bg-black/25 px-3 py-[0.8vh]">
+              <div className="text-[clamp(0.8rem,min(1vw,1.9vh),1.05rem)] font-semibold text-gold">{c.passive.name}</div>
+              <div className="text-[clamp(0.75rem,min(0.92vw,1.75vh),1rem)] leading-snug text-muted">{c.passive.desc}</div>
             </div>
           </div>
         ))}
       </div>
     </div>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string | number }) {
-  return (
-    <span className="rounded-full border border-line px-3 py-1">
-      <span className="text-muted">{label} </span>
-      <span className="tabular font-semibold">{value}</span>
-    </span>
   );
 }
 
@@ -241,7 +231,7 @@ function Battle({ view, offset }: { view: ClientView; offset: number }) {
         </div>
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] gap-[1.4vw]">
+      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-[1.4vw]">
         {/* Câu hỏi */}
         <div className="flex min-h-0 flex-col gap-4">
           <Panel className="p-[1.4vw]">
@@ -266,11 +256,11 @@ function Battle({ view, offset }: { view: ClientView; offset: number }) {
           )}
           {/* Ô dành riêng cho dải mô tả đòn + thẻ kiến thức: không đè lên đáp án */}
           {(reveal || view.phase === 'locked') && (
-            <div className="flex min-h-[7.5rem] shrink-0 items-center justify-center">
+            <div className="flex min-h-[min(7.5rem,13vh)] shrink-0 items-center justify-center">
               {view.phase === 'locked' ? (
                 <div className="rise rounded-full bg-gold px-8 py-3 font-display text-2xl font-bold text-on-gold">Hết giờ! Chờ công bố đáp án…</div>
               ) : !reveal ? null : pb.done ? (
-                <div className="rise flex w-full items-start gap-4 rounded-2xl border border-gold/50 bg-[#2a1d14] p-5">
+                <div className="rise flex w-full items-start gap-4 rounded-2xl border border-gold/50 bg-[#2a1d14] px-5 py-3">
                   <Lightbulb className="mt-1 shrink-0 text-gold" size={28} />
                   <div>
                     <div className="font-display text-lg font-bold text-gold">Kiến thức</div>
@@ -308,39 +298,77 @@ function Battle({ view, offset }: { view: ClientView; offset: number }) {
 }
 
 /** Danh sách thẻ. Sau khi công bố: nhóm đúng của từng thẻ và các đội xếp đúng. */
+/**
+ * Thu nhỏ chữ của bảng thẻ từng bước cho tới khi không thẻ nào bị tràn
+ * (máy chiếu 1280×720 / 1366×768 thấp hơn màn thiết kế). Tính lại khi đổi câu, công bố hoặc đổi kích thước.
+ */
+function useFitBoard(key: string, base: string) {
+  const ref = useRef<HTMLOListElement>(null);
+  const [fit, setFit] = useState(1);
+  const [size, setSize] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    const on = () => setSize((n) => n + 1);
+    // Khung bảng đổi kích thước (đổi độ phân giải, bật F11) hoặc font tải xong: tính lại.
+    const ro = el && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(on) : null;
+    if (el && ro) ro.observe(el);
+    void document.fonts?.ready.then(on);
+    return () => ro?.disconnect();
+  }, []);
+  // Tính trong một lượt: đặt cỡ chữ trực tiếp, đo, giảm dần tới khi vừa, rồi mới lưu vào state.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const over = () => Array.from(el.children).some((c) => c.scrollHeight > c.clientHeight + 1);
+    let f = 1;
+    el.style.fontSize = `calc(${f} * ${base})`;
+    while (f > 0.55 && over()) {
+      f = Math.round((f - 0.05) * 100) / 100;
+      el.style.fontSize = `calc(${f} * ${base})`;
+    }
+    setFit(f);
+  }, [key, size, base]);
+  return { ref, fit };
+}
+
 function SortBoard({ view, shown }: { view: ClientView; shown: boolean }) {
   const q = view.question!;
   const results = (shown ? Object.entries(view.reveal!.results) : []) as [ClassId, { placements?: (number | null)[] }][];
   const two = q.items.length > 5;
+  const base = two ? 'clamp(0.9rem,1.15vw,1.4rem)' : 'clamp(1rem,1.4vw,1.6rem)';
+  const { ref, fit } = useFitBoard(`${q.id}-${shown}-${Object.keys(view.reveal?.results ?? {}).length}`, base);
   return (
-    <ol className={`grid min-h-0 flex-1 auto-rows-fr gap-2.5 ${two ? 'grid-cols-2' : 'grid-cols-1'}`}>
+    <ol ref={ref} className={`grid min-h-0 flex-1 auto-rows-fr gap-2.5 ${two ? 'grid-cols-2' : 'grid-cols-1'}`} style={{ fontSize: `calc(${fit} * ${base})` }}>
       {q.items.map((item, i) => {
         const sol = q.solution?.[i];
         const right = shown && sol !== undefined ? results.filter(([, r]) => r.placements?.[i] === sol).map(([id]) => id) : [];
         return (
           <li
             key={i}
-            className="flex min-h-0 items-center gap-3 overflow-hidden rounded-2xl border px-3 py-1.5 transition-[background-color,border-color] duration-500"
+            className="flex min-h-0 items-center gap-[0.7em] overflow-hidden rounded-2xl border px-3 py-1 transition-[background-color,border-color] duration-500"
             style={{
               borderColor: shown && sol !== undefined ? `${bucketColor(sol)}99` : 'var(--color-line-strong)',
               background: shown && sol !== undefined ? `${bucketColor(sol)}14` : 'var(--color-surface-2)',
             }}
           >
-            <span className="tabular grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-black/30 font-display text-lg font-bold text-gold">{i + 1}</span>
+            <span className="tabular grid h-[2.1em] w-[2.1em] shrink-0 place-items-center rounded-xl bg-black/30 font-display text-[1.1em] font-bold text-gold">{i + 1}</span>
             <div className="min-w-0 flex-1">
-              <div className={`font-medium leading-snug ${two ? 'text-[clamp(0.9rem,1.15vw,1.4rem)]' : 'text-[clamp(1rem,1.4vw,1.6rem)]'}`}>{item}</div>
-              {shown && sol !== undefined && (
-                <div className="rise mt-1 flex flex-wrap items-center gap-2">
-                  <BucketChip index={sol} label={q.buckets[sol]} />
-                  {right.length > 0 && (
-                    <span className="flex items-center gap-0.5" aria-label="Các đội xếp đúng">
-                      {right.map((id) => (
-                        <ClassIcon key={id} id={id} size={22} />
-                      ))}
-                    </span>
-                  )}
-                </div>
-              )}
+              {/* Nhãn nhóm nằm ngay sau chữ (cùng dòng nếu còn chỗ) để thẻ thấp, chữ không phải thu nhỏ nhiều */}
+              <div className="font-medium leading-snug">
+                {item}
+                {shown && sol !== undefined && (
+                  <span className="rise ml-2 inline-flex flex-wrap items-center gap-1.5 align-middle">
+                    <BucketChip index={sol} label={q.buckets[sol]} size="em" />
+                    {right.length > 0 && (
+                      <span className="inline-flex items-center gap-0.5" aria-label="Các đội xếp đúng">
+                        {right.map((id) => (
+                          <ClassIcon key={id} id={id} size={20} />
+                        ))}
+                      </span>
+                    )}
+                  </span>
+                )}
+              </div>
             </div>
           </li>
         );
@@ -476,7 +504,9 @@ function TeamRow({
       <div className="min-w-0 flex-1">
         <div className="mb-1.5 flex items-baseline justify-between gap-3">
           <span className="truncate font-display text-[clamp(1rem,1.35vw,1.5rem)] font-bold">
-            {CLASS_BY_ID[id].name}
+            {/* màn chiếu hẹp (dưới 1280px) dùng tên rút gọn để không bị cắt */}
+            <span className="max-xl:hidden">{CLASS_BY_ID[id].name}</span>
+            <span className="hidden max-xl:inline">{CLASS_STYLE[id].short}</span>
             {shieldActive && <Shield size={18} className="ml-2 inline align-[-2px] text-shield" aria-label="Có khiên" />}
           </span>
           <span className="tabular font-display text-[clamp(1rem,1.35vw,1.5rem)] font-bold">

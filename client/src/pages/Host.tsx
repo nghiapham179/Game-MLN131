@@ -33,7 +33,7 @@ export default function Host() {
   if (!key || status === 'denied') {
     return (
       <KeyForm
-        denied={status === 'denied'}
+        denied={!!key && status === 'denied'}
         onSubmit={(k) => {
           try {
             sessionStorage.setItem(KEY_STORE, k);
@@ -231,7 +231,10 @@ function HostBody({ view, offset, send }: { view: ClientView; offset: number; se
                 <ClassIcon id={c.id} size={34} dim={team ? !team.alive : false} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 text-sm font-semibold">
-                    <span className="truncate">{CLASS_BY_ID[c.id].name}</span>
+                    <span className="truncate" title={CLASS_BY_ID[c.id].name}>
+                      <span className="sm:hidden">{CLASS_STYLE[c.id].short}</span>
+                      <span className="hidden sm:inline">{CLASS_BY_ID[c.id].name}</span>
+                    </span>
                     <Smartphone
                       size={13}
                       className="shrink-0"
@@ -249,7 +252,7 @@ function HostBody({ view, offset, send }: { view: ClientView; offset: number; se
                 </div>
                 <button
                   disabled={busy}
-                  onClick={() => confirm(`Gỡ điện thoại khỏi đội ${c.name}? Một máy khác có thể nhận đội này.`) && act({ type: 'resetDevice', classId: c.id }, 'Đã gỡ thiết bị')}
+                  onClick={() => confirm(`Gỡ điện thoại khỏi đội ${c.name}? Máy khác vào /play, nhập mã phòng rồi chọn "Nhận lại đội" (giữa trận vẫn được).`) && act({ type: 'resetDevice', classId: c.id }, 'Đã gỡ thiết bị')}
                   className="press flex h-11 shrink-0 items-center gap-1.5 rounded-lg border border-line px-3 text-xs text-muted"
                   aria-label={`Gỡ thiết bị của ${c.name}`}
                 >

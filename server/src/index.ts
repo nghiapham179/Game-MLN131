@@ -58,13 +58,18 @@ io.on('connection', (socket) => {
     }
   };
 
+  const invalid: Ack = { ok: false, error: 'Yêu cầu không hợp lệ' };
+  const isAction = (a: unknown): a is { type: string } => !!a && typeof a === 'object' && typeof (a as { type?: unknown }).type === 'string';
+
   socket.on('player', (a: PlayerAction, ack?: (r: Ack) => void) => {
     if (role !== 'player' || !token) return;
+    if (!isAction(a)) return void (typeof ack === 'function' && ack(invalid));
     safe(() => room.player(token, a), ack);
   });
 
   socket.on('host', (a: HostAction, ack?: (r: Ack) => void) => {
     if (role !== 'host') return;
+    if (!isAction(a)) return void (typeof ack === 'function' && ack(invalid));
     safe(() => {
       const r = room.host(a);
       console.log(`[host] ${a.type} → ${r.ok ? 'ok' : r.error}`);

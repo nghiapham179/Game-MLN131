@@ -31,6 +31,8 @@ function PlayBody({ view, offset, send }: { view: ClientView; offset: number; se
   if (!me.joined) return <JoinRoom send={send} />;
   if (!me.classId) {
     if (view.phase === 'lobby') return <PickClass view={view} send={send} />;
+    const orphans = view.teams.filter((t) => !view.claimed.includes(t.classId));
+    if (orphans.length > 0) return <Reclaim view={view} send={send} />;
     return <Spectator text="Trận đã bắt đầu. Bạn đang xem với tư cách khán giả." />;
   }
   const team = view.teams.find((t) => t.classId === me.classId);
@@ -168,6 +170,43 @@ function PickClass({ view, send }: { view: ClientView; send: Send }) {
           );
         })}
       </div>
+    </div>
+  );
+}
+
+/* ---------- Nhận lại đội giữa trận (sau khi người dẫn gỡ máy cũ) ---------- */
+
+function Reclaim({ view, send }: { view: ClientView; send: Send }) {
+  const { busy, error, run } = useAction(send);
+  const orphans = view.teams.filter((t) => !view.claimed.includes(t.classId));
+  return (
+    <div className="flex flex-col gap-4 py-2">
+      <div>
+        <h1 className="font-display text-2xl font-bold">Nhận lại đội</h1>
+        <p className="text-muted">Trận đang diễn ra. Nếu máy cũ của đội bạn bị hỏng và người dẫn đã gỡ máy đó, chọn đúng đội của bạn để chơi tiếp. Nếu không, bạn đang xem với tư cách khán giả.</p>
+      </div>
+      {error && (
+        <p role="alert" className="rounded-xl bg-bad/15 p-3 text-bad">
+          {error}
+        </p>
+      )}
+      {orphans.map((t) => (
+        <button
+          key={t.classId}
+          disabled={busy}
+          onClick={() => void run({ type: 'pick', classId: t.classId })}
+          className="press flex min-h-14 items-center gap-3 rounded-2xl border bg-surface p-3 text-left"
+          style={{ borderColor: `${CLASS_STYLE[t.classId].color}88` }}
+        >
+          <ClassIcon id={t.classId} size={40} dim={!t.alive} />
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-lg font-bold" style={{ color: CLASS_STYLE[t.classId].color }}>
+              Đội {CLASS_BY_ID[t.classId].name}
+            </span>
+            <span className="tabular text-sm text-muted">{t.alive ? `${t.hp}/${t.maxHp} máu` : 'Đã bị loại'}</span>
+          </span>
+        </button>
+      ))}
     </div>
   );
 }
@@ -593,7 +632,7 @@ function TiebreakForm({ view, offset, send }: { view: ClientView; offset: number
       <label className="flex items-center gap-2">
         <span className="sr-only">Câu trả lời</span>
         <input
-          className="tabular h-16 flex-1 rounded-2xl border border-line-strong bg-surface text-center font-display text-3xl font-bold outline-none focus:border-gold"
+          className="tabular h-16 w-0 min-w-0 flex-1 rounded-2xl border border-line-strong bg-surface text-center font-display text-3xl font-bold outline-none focus:border-gold"
           inputMode="decimal"
           value={value}
           onChange={(e) => setValue(e.target.value.replace(/[^0-9.,]/g, ''))}

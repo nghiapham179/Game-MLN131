@@ -39,6 +39,7 @@ npm start
 npm test            # 30 test: engine tính sát thương, chấm bài, định dạng bộ câu hỏi
 npm run simulate    # mô phỏng 2000 ván, in tỉ lệ thắng theo class
 npm run bots        # 6 bot chơi trọn một trận qua socket (cần server đang chạy ở 3001)
+npm run e2e         # 58 case đầu-cuối (tự bật server riêng ở cổng 3123, gồm cả khởi động lại server); thêm -- --quick để bỏ case chờ 30 giây
 ```
 
 ## Deploy lên Render (miễn phí)
@@ -60,7 +61,7 @@ Gói miễn phí sẽ **ngủ sau 15 phút không dùng** và mất khoảng 30�
 6. Sự cố:
    - Câu có vấn đề: **Câu dự phòng** (có 7 câu) hoặc **Bỏ qua câu**.
    - Công bố nhầm: **Hoàn tác bước vừa rồi**.
-   - Điện thoại đội bị hỏng: **Gỡ máy** rồi cho máy khác nhận lại đội (chỉ trong sảnh chờ) hoặc chỉnh máu tay bằng nút ±.
+   - Điện thoại đội bị hỏng: **Gỡ máy** trên `/host`, máy khác vào `/play`, nhập mã phòng rồi chọn **Nhận lại đội** (giữa trận vẫn được). Có thể chỉnh máu tay bằng nút ±.
    - Máy chủ khởi động lại: trạng thái được khôi phục từ snapshot.
 
 ## Luật tóm tắt
