@@ -2,7 +2,7 @@
 
 Nguồn: MLN131, Chương 6, phần I (slide 153–164). Phần ghi *(GT)* là ý bổ sung theo Giáo trình Chủ nghĩa xã hội khoa học, không có nguyên văn trên slide; dùng để giảng thêm, không bắt buộc đọc.
 
-Thời lượng gợi ý: thuyết trình khoảng 8 phút, sau đó chơi game khoảng 10 phút (8 câu). Game có 3 vòng, mỗi vòng ôn đúng một mục bên dưới.
+Thời lượng gợi ý: thuyết trình khoảng 8 phút, sau đó chơi đuổi hình bắt chữ với cả lớp khoảng 6 phút (5 câu, mỗi câu tối đa 60 giây). Đáp án mỗi câu là một từ khoá trong bài bên dưới.
 
 ---
 
@@ -77,6 +77,6 @@ Thời lượng gợi ý: thuyết trình khoảng 8 phút, sau đó chơi game 
 ---
 
 ## Chuyển sang game
-> "Sáu đội hôm nay mang tên sáu khái niệm vừa học: Bình Đẳng, Tự Quyết, Liên Hiệp Công Nhân, Xu Hướng Tách Ra, Xu Hướng Liên Hiệp và Ý Thức Tộc Người. Mỗi đội có máu và kỹ năng riêng, đúng với ý nghĩa của khái niệm đó. Không có câu trắc nghiệm: mỗi câu các đội xếp từng thẻ vào đúng nhóm, câu cuối thì điền từ khoá. Thẻ xếp đúng là một đòn tấn công, xếp sai không bị trừ máu, nên cứ mạnh dạn chọn."
+> "Giờ cả lớp mình cùng ôn lại bằng trò đuổi hình bắt chữ. Trên màn hình sẽ có các hình ghép lại thành một từ khoá trong bài vừa học. Ai đoán ra thì giơ tay, mình mời ai người đó trả lời. Mỗi câu 60 giây, còn 30 giây và 15 giây sẽ mở thêm một chữ cái gợi ý."
 
-Khi kết thúc game, chốt lại: *đội thắng là đội trụ lại, nhưng bài học của chương này là các dân tộc không đánh nhau mà bình đẳng, đoàn kết, giúp nhau cùng phát triển.*
+Khi kết thúc game, màn tổng kết hiện lại 5 từ khoá. Chốt lại: *bài học của chương này là các dân tộc bình đẳng, đoàn kết, tôn trọng và giúp nhau cùng phát triển.*

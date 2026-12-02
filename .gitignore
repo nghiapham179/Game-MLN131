@@ -6,3 +6,6 @@ server/.data
 
 # Slide gốc của môn học: không đưa lên repo
 *.pptx
+
+# Thư mục ảnh gốc: game dùng bản đã nạp trong hinh/ (npm run nap-anh)
+Ảnh/
