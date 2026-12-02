@@ -10,12 +10,14 @@ import {
   Maximize,
   Pause,
   Play,
+  QrCode,
   Replace,
   RotateCcw,
   Sparkles,
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { useEffect, useReducer, useRef, useState, type ReactNode } from 'react';
 import { Slots } from '../components/question';
 import { Brand, Panel, TimerRing } from '../components/ui';
@@ -175,6 +177,7 @@ function Cover({ act }: { act: Do }) {
             hoặc bấm <Kbd>Space</Kbd>
           </span>
         </div>
+        <SiteQr />
       </div>
       <Panel className="rise flex flex-col gap-[2.4vh] p-[min(2.4vw,4vh)]" style={{ animationDelay: '120ms' }}>
         <h2 className="font-display text-[clamp(1.2rem,min(1.8vw,3.2vh),2rem)] font-bold">Cách chơi</h2>
@@ -190,6 +193,24 @@ function Cover({ act }: { act: Do }) {
         </ol>
         <ShortcutLegend />
       </Panel>
+    </div>
+  );
+}
+
+/** Mã QR dẫn tới chính trang game, để mọi người mở xem lại trên điện thoại. */
+function SiteQr() {
+  const url = window.location.origin;
+  return (
+    <div className="rise flex items-center gap-[1.4vw]" style={{ animationDelay: '220ms' }}>
+      <div className="shrink-0 rounded-2xl bg-white p-[min(0.8vw,1.3vh)] shadow-[0_0_0_5px_rgb(245_184_61/0.25)]">
+        <QRCodeSVG value={url} size={200} level="M" marginSize={0} title="Mã QR mở trang trò chơi" style={{ width: 'min(14vw, 24vh)', height: 'auto', display: 'block' }} />
+      </div>
+      <div className="min-w-0">
+        <div className="flex items-center gap-2 text-[clamp(1rem,min(1.4vw,2.5vh),1.6rem)] font-semibold">
+          <QrCode size={20} className="shrink-0 text-gold" /> Quét mã để mở trò chơi
+        </div>
+        <div className="mt-1 break-all text-[clamp(0.9rem,min(1.15vw,2.1vh),1.35rem)] text-muted">{url.replace(/^https?:\/\//, '')}</div>
+      </div>
     </div>
   );
 }
