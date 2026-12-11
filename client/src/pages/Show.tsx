@@ -110,7 +110,7 @@ export default function Show() {
 
   return (
     <div className="flex h-full flex-col overflow-hidden">
-      <div className="brocade h-1.5 w-full shrink-0" />
+      <div className="poster-band h-2.5 w-full shrink-0" />
       {s.phase === 'cover' && <Cover act={act} />}
       {(s.phase === 'question' || s.phase === 'reveal') && <Round s={s} ms={ms} act={act} />}
       {s.phase === 'end' && <End s={s} act={act} />}
@@ -159,15 +159,16 @@ const AUDIENCE_RULES: { icon: ReactNode; text: ReactNode }[] = [
 
 function Cover({ act }: { act: Do }) {
   return (
-    <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,6fr)_minmax(0,5fr)] items-center gap-[4vw] px-[5vw] py-[4vh]">
-      <div className="flex flex-col gap-[3vh]">
+    <div className="relative grid min-h-0 flex-1 grid-cols-[minmax(0,6fr)_minmax(0,5fr)] items-center gap-[4vw] px-[5vw] py-[4vh]">
+      <StarMark className="pointer-events-none absolute -left-[6vh] top-[8vh] h-[70vh] w-[70vh] text-accent opacity-[0.06]" />
+      <div className="relative flex flex-col gap-[3vh]">
         <Brand />
-        <h1 className="rise font-display text-[clamp(2.6rem,min(6vw,10vh),6.5rem)] font-bold leading-[1.02]">
+        <h1 className="rise font-display text-[clamp(3rem,min(7.2vw,12vh),8rem)] font-bold uppercase leading-[0.98] tracking-[0.01em]">
           <span className="block">Đuổi hình</span>
-          <span className="block text-gold">bắt chữ</span>
+          <span className="block text-accent">bắt chữ</span>
         </h1>
-        <p className="rise text-[clamp(1.1rem,min(1.6vw,2.8vh),1.8rem)] text-muted" style={{ animationDelay: '80ms' }}>
-          Dân tộc trong thời kỳ quá độ lên chủ nghĩa xã hội · MLN131
+        <p className="rise max-w-[34ch] text-[clamp(1.1rem,min(1.6vw,2.8vh),1.8rem)] leading-snug text-muted" style={{ animationDelay: '80ms' }}>
+          Đường lối kháng chiến toàn quốc chống thực dân Pháp và quá trình đẩy mạnh kháng chiến đến thắng lợi <span className="whitespace-nowrap">(1946–1954)</span>
         </p>
         <div className="rise flex flex-wrap items-center gap-4" style={{ animationDelay: '160ms' }}>
           <PrimaryBtn onClick={() => act('start')} big>
@@ -179,12 +180,12 @@ function Cover({ act }: { act: Do }) {
         </div>
         <SiteQr />
       </div>
-      <Panel className="rise flex flex-col gap-[2.4vh] p-[min(2.4vw,4vh)]" style={{ animationDelay: '120ms' }}>
+      <Panel className="rise relative flex flex-col gap-[2.4vh] p-[min(2.4vw,4vh)] shadow-[0_10px_30px_-12px_rgb(60_35_20/0.35)]" style={{ animationDelay: '120ms' }}>
         <h2 className="font-display text-[clamp(1.2rem,min(1.8vw,3.2vh),2rem)] font-bold">Cách chơi</h2>
         <ol className="flex flex-col gap-[2vh]">
           {AUDIENCE_RULES.map((r, i) => (
             <li key={i} className="flex items-start gap-4">
-              <span aria-hidden className="grid h-[min(3vw,5vh)] min-h-10 w-[min(3vw,5vh)] min-w-10 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold [&>svg]:h-1/2 [&>svg]:w-1/2">
+              <span aria-hidden className="grid h-[min(3vw,5vh)] min-h-10 w-[min(3vw,5vh)] min-w-10 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent [&>svg]:h-1/2 [&>svg]:w-1/2">
                 {r.icon}
               </span>
               <span className="pt-1 text-[clamp(1rem,min(1.45vw,2.6vh),1.6rem)] leading-snug text-muted">{r.text}</span>
@@ -202,12 +203,12 @@ function SiteQr() {
   const url = window.location.origin;
   return (
     <div className="rise flex items-center gap-[1.4vw]" style={{ animationDelay: '220ms' }}>
-      <div className="shrink-0 rounded-2xl bg-white p-[min(0.8vw,1.3vh)] shadow-[0_0_0_5px_rgb(245_184_61/0.25)]">
+      <div className="shrink-0 rounded-2xl bg-white p-[min(0.8vw,1.3vh)] border border-line-strong shadow-[0_0_0_5px_rgb(179_38_30/0.12)]">
         <QRCodeSVG value={url} size={200} level="M" marginSize={0} title="Mã QR mở trang trò chơi" style={{ width: 'min(14vw, 24vh)', height: 'auto', display: 'block' }} />
       </div>
       <div className="min-w-0">
         <div className="flex items-center gap-2 text-[clamp(1rem,min(1.4vw,2.5vh),1.6rem)] font-semibold">
-          <QrCode size={20} className="shrink-0 text-gold" /> Quét mã để mở trò chơi
+          <QrCode size={20} className="shrink-0 text-accent" /> Quét mã để mở trò chơi
         </div>
         <div className="mt-1 break-all text-[clamp(0.9rem,min(1.15vw,2.1vh),1.35rem)] text-muted">{url.replace(/^https?:\/\//, '')}</div>
       </div>
@@ -255,10 +256,10 @@ function Round({ s, ms, act }: { s: ShowState; ms: number; act: Do }) {
       {/* Thanh trên */}
       <div className="flex items-center gap-[1.2vw]">
         <Brand compact />
-        <div className="rounded-full border border-line px-4 py-1.5 font-display text-[clamp(0.85rem,1.05vw,1.25rem)] font-bold tracking-[0.12em] text-gold">ĐUỔI HÌNH BẮT CHỮ</div>
+        <div className="rounded-full bg-accent px-4 py-1.5 font-display text-[clamp(0.85rem,1.05vw,1.25rem)] font-semibold tracking-[0.12em] text-on-accent">ĐUỔI HÌNH BẮT CHỮ</div>
         {!revealed && (
-          <div className="flex items-center gap-2 rounded-full bg-gold/12 px-4 py-1.5 text-[clamp(0.9rem,1.1vw,1.3rem)] text-muted" aria-live="polite">
-            <Lightbulb size={18} className="text-gold" />
+          <div className="flex items-center gap-2 rounded-full bg-surface-2 px-4 py-1.5 text-[clamp(0.9rem,1.1vw,1.3rem)] text-muted" aria-live="polite">
+            <Lightbulb size={18} className="text-accent" />
             {paused ? (
               <b className="text-fg">Đang tạm dừng</b>
             ) : toNext !== null ? (
@@ -293,10 +294,10 @@ function Round({ s, ms, act }: { s: ShowState; ms: number; act: Do }) {
 
       {/* Kiến thức sau khi lật đáp án */}
       {revealed && (
-        <div className="rise flex shrink-0 items-start gap-4 rounded-2xl border border-gold/50 bg-[#2a1d14] px-5 py-[1.4vh]">
-          <Lightbulb className="mt-1 shrink-0 text-gold" size={28} />
+        <div className="rise flex shrink-0 items-start gap-4 rounded-2xl border border-line border-l-[6px] border-l-accent bg-surface px-5 py-[1.4vh] shadow-[0_6px_20px_-12px_rgb(60_35_20/0.4)]">
+          <Lightbulb className="mt-1 shrink-0 text-accent" size={28} />
           <div>
-            <div className="font-display text-[clamp(1rem,1.2vw,1.4rem)] font-bold text-gold">Kiến thức</div>
+            <div className="font-display text-[clamp(1rem,1.2vw,1.4rem)] font-bold text-accent">Kiến thức</div>
             <p className="text-[clamp(1rem,min(1.35vw,2.4vh),1.6rem)] leading-snug">{q.explain}</p>
           </div>
         </div>
@@ -345,7 +346,7 @@ function QuestionImages({ srcs, number }: { srcs: string[]; number: number }) {
       {srcs.map((src, i) => (
         <div key={src} className="contents">
           {i > 0 && (
-            <span aria-hidden className="self-center font-display text-[clamp(2rem,4vw,4.5rem)] font-bold text-gold">
+            <span aria-hidden className="self-center font-display text-[clamp(2rem,4vw,4.5rem)] font-bold text-accent">
               +
             </span>
           )}
@@ -359,7 +360,7 @@ function QuestionImages({ srcs, number }: { srcs: string[]; number: number }) {
 function OneImage({ src, label, delay }: { src: string; label: string; delay: number }) {
   const [failed, setFailed] = useState(false);
   return (
-    <Panel className="relative grid min-h-0 min-w-0 flex-1 place-items-center overflow-hidden bg-[#0f0907]">
+    <div className="relative grid min-h-0 min-w-0 flex-1 place-items-center overflow-hidden rounded-2xl border border-line-strong bg-white shadow-[0_8px_24px_-14px_rgb(60_35_20/0.45)]">
       {failed ? (
         <div className="flex flex-col items-center gap-2 p-4 text-center text-muted">
           <ImageOff size={40} />
@@ -376,7 +377,7 @@ function OneImage({ src, label, delay }: { src: string; label: string; delay: nu
           draggable={false}
         />
       )}
-    </Panel>
+    </div>
   );
 }
 
@@ -388,7 +389,7 @@ function End({ s, act }: { s: ShowState; act: Do }) {
     <div className="flex min-h-0 flex-1 flex-col gap-[2.4vh] px-[3vw] py-[3vh]">
       <div className="flex items-end justify-between gap-6">
         <div>
-          <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-gold">
+          <div className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-accent">
             <Sparkles size={16} /> Tổng kết
           </div>
           <h1 className="font-display text-[clamp(1.8rem,min(3.6vw,6vh),4rem)] font-bold leading-tight">{qs.length} từ khoá của bài hôm nay</h1>
@@ -398,7 +399,7 @@ function End({ s, act }: { s: ShowState; act: Do }) {
       <div className="grid min-h-0 flex-1 grid-cols-4 grid-rows-2 gap-[min(1.2vw,2vh)]">
         {qs.map((q, i) => (
           <div key={q.id} className="rise flex min-h-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface" style={{ animationDelay: `${i * 70}ms` }}>
-            <div className="flex min-h-0 flex-1 gap-px bg-[#0f0907]">
+            <div className="flex min-h-0 flex-1 gap-px bg-white">
               {imageUrls(q).map((src) => (
                 <div key={src} className="relative min-w-0 flex-1">
                   <img src={src} alt="" className="absolute inset-0 h-full w-full object-contain p-1" draggable={false} />
@@ -407,14 +408,14 @@ function End({ s, act }: { s: ShowState; act: Do }) {
             </div>
             <div className="flex items-center gap-2 px-3 py-[1vh]">
               <span className="tabular font-display text-[clamp(0.85rem,1vw,1.2rem)] font-bold text-faint">{i + 1}</span>
-              <span className="truncate font-display text-[clamp(1rem,min(1.6vw,2.8vh),1.9rem)] font-bold text-good">{q.answer.toLocaleUpperCase('vi')}</span>
+              <span className="truncate font-display text-[clamp(1rem,min(1.6vw,2.8vh),1.9rem)] font-bold text-accent">{q.answer.toLocaleUpperCase('vi')}</span>
             </div>
           </div>
         ))}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-4 pr-[110px]">
         <p className="max-w-[60%] text-[clamp(1rem,1.3vw,1.45rem)] text-muted">
-          Các dân tộc <span className="font-semibold text-fg">bình đẳng, đoàn kết, tôn trọng và giúp nhau cùng phát triển.</span> Cảm ơn mọi người đã tham gia!
+          Kháng chiến <span className="font-semibold text-fg">toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính</span> đã đưa đến Điện Biên Phủ và Hiệp định Giơnevơ. Cảm ơn mọi người đã tham gia!
         </p>
         <div className="flex gap-2">
           <GhostBtn onClick={() => act('prev')} kbd="←">
@@ -441,7 +442,7 @@ function PrimaryBtn({ onClick, children, big = false }: { onClick: () => void; c
   return (
     <button
       onClick={blurAfter(onClick)}
-      className={`press flex items-center gap-2 rounded-2xl bg-gold font-display font-bold text-on-gold ${big ? 'h-[clamp(3.5rem,8vh,5rem)] px-8 text-[clamp(1.3rem,min(2vw,3.4vh),2.2rem)]' : 'min-h-12 px-5 text-[clamp(1rem,1.2vw,1.35rem)]'}`}
+      className={`press flex items-center gap-2 rounded-2xl bg-accent font-display font-bold text-on-accent ${big ? 'h-[clamp(3.5rem,8vh,5rem)] px-8 text-[clamp(1.3rem,min(2vw,3.4vh),2.2rem)]' : 'min-h-12 px-5 text-[clamp(1rem,1.2vw,1.35rem)]'}`}
     >
       {children}
     </button>
@@ -469,10 +470,19 @@ function IconBtn({ label, onClick, children }: { label: string; onClick: () => v
   );
 }
 
+/** Ngôi sao năm cánh như trên cờ và tranh cổ động, chỉ để trang trí. */
+function StarMark({ className = '' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden className={className}>
+      <polygon points="50.00,5.00 61.29,37.47 95.65,38.17 68.26,58.93 78.21,91.83 50.00,72.20 21.79,91.83 31.74,58.93 4.35,38.17 38.71,37.47" fill="currentColor" />
+    </svg>
+  );
+}
+
 function Kbd({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return (
     <kbd
-      className={`rounded-md border px-1.5 py-0.5 font-sans text-[0.75em] font-semibold leading-none ${dark ? 'border-black/25 bg-black/10 text-on-gold' : 'border-line-strong bg-black/30 text-faint'}`}
+      className={`rounded-md border px-1.5 py-0.5 font-sans text-[0.75em] font-semibold leading-none ${dark ? 'border-white/35 bg-white/15 text-on-accent' : 'border-line-strong bg-surface-2 text-muted'}`}
     >
       {children}
     </kbd>

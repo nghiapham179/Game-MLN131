@@ -10,13 +10,13 @@ export function TimerRing({ ms, total, size = 84, paused = false }: { ms: number
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }} role="timer" aria-label={`Còn ${secs} giây`}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(255 230 200 / 0.12)" strokeWidth={6} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(60 35 20 / 0.12)" strokeWidth={6} />
         <circle
           cx={size / 2}
           cy={size / 2}
           r={r}
           fill="none"
-          stroke={urgent ? 'var(--color-bad)' : 'var(--color-gold)'}
+          stroke={urgent ? 'var(--color-bad)' : 'var(--color-army)'}
           strokeWidth={6}
           strokeLinecap="round"
           strokeDasharray={c}
@@ -47,8 +47,8 @@ export function Brand({ compact = false }: { compact?: boolean }) {
     <div className="flex items-center gap-3">
       <img src="/favicon.svg" alt="" width={compact ? 28 : 40} height={compact ? 28 : 40} />
       <div className="leading-tight">
-        <div className={`font-display font-bold tracking-wide ${compact ? 'text-base' : 'text-xl'}`}>Đấu trường Dân tộc</div>
-        {!compact && <div className="text-sm text-muted">MLN131 · Dân tộc trong thời kỳ quá độ lên CNXH</div>}
+        <div className={`font-display font-semibold uppercase tracking-[0.06em] ${compact ? 'text-base' : 'text-xl'}`}>Lịch sử Đảng · VNR202</div>
+        {!compact && <div className="text-sm text-muted">Nhóm 6 · Kháng chiến chống thực dân Pháp (1946–1954)</div>}
       </div>
     </div>
   );

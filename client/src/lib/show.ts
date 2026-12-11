@@ -181,7 +181,7 @@ export function reduce(s: ShowState, a: Action): ShowState {
 
 /* ---------------- lưu tiến độ để lỡ tải lại trang vẫn chơi tiếp ---------------- */
 
-const STORE = 'mln131-show';
+const STORE = 'vnr202-show';
 
 export function loadState(now: number): ShowState {
   try {

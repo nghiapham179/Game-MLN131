@@ -1,54 +1,69 @@
 {
-  "_note": "Sinh bằng `npm run nap-anh` từ thư mục Ảnh/. Sửa ảnh/đáp án trong Ảnh/ rồi chạy lại lệnh; sửa phần giải thích trong giai-thich.txt của từng thư mục.",
+  "_note": "Sinh bằng `npm run nap-anh` từ thư mục Ảnh/VNR202/. Sửa ảnh/đáp án trong Ảnh/VNR202/ rồi chạy lại lệnh; sửa phần giải thích trong giai-thich.txt của từng thư mục.",
   "questions": [
     {
       "id": "c1",
       "images": [
-        "1-1-3b985311.jpg",
-        "1-2-4e9c6013.jpg"
+        "1-1-455ec44d.jpg",
+        "1-2-24127c6f.webp",
+        "1-3-53cc4faa.webp"
       ],
-      "answer": "Bản sắc",
-      "explain": "Mỗi dân tộc ở Việt Nam có bản sắc văn hoá riêng, góp phần tạo nên nền văn hoá Việt Nam thống nhất."
+      "answer": "Tối Hậu Thư",
+      "explain": "Trước ngày 19/12/1946, Chủ tịch Hồ Chí Minh nhiều lần đề nghị giải quyết bằng thương lượng nhưng không được đáp lại, Pháp còn gửi liền ba tối hậu thư. Ngày 18/12/1946, Hội nghị Ban Thường vụ Trung ương mở rộng ở Vạn Phúc quyết định phát động kháng chiến toàn quốc."
     },
     {
       "id": "c2",
       "images": [
-        "2-1-51588f31.webp",
-        "2-2-ff572346.jpg"
+        "2-1-12947f21.jpg",
+        "2-2-6c44aee6.webp"
       ],
-      "answer": "Bình Đẳng",
-      "explain": "Cương lĩnh dân tộc, nội dung 1: các dân tộc hoàn toàn bình đẳng, không phân biệt dân tộc lớn hay nhỏ, trình độ cao hay thấp, bình đẳng trên mọi lĩnh vực."
+      "answer": "Kháng Chiến",
+      "explain": "Tối 19/12/1946, kháng chiến toàn quốc bùng nổ theo Lời kêu gọi toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh; 20 giờ 3 phút pháo đài Láng nổ súng. Cuộc kháng chiến nổ ra sớm, không cân sức; Hà Nội chiến đấu 60 ngày đêm."
     },
     {
       "id": "c3",
       "images": [
-        "3-1-5aa58717.webp",
-        "3-2-3d07c4b2.webp",
-        "3-3-3bd290e5.webp",
-        "3-4-57f0c718.webp"
+        "3-1-3e61cd0c.webp",
+        "3-2-bed3bb40.jpg"
       ],
-      "answer": "Cư trú xen kẽ",
-      "explain": "Đặc điểm dân tộc ở Việt Nam: các dân tộc cư trú xen kẽ nhau. Điều này tạo điều kiện để các dân tộc giao lưu, hiểu biết, giúp đỡ nhau cùng phát triển."
+      "answer": "Toàn Diện",
+      "explain": "Đường lối kháng chiến: toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính. Toàn diện là đánh địch trên mọi mặt: quân sự, chính trị, kinh tế, văn hoá, ngoại giao."
     },
     {
       "id": "c4",
       "images": [
-        "4-1-4c34ffdd.webp",
-        "4-2-380564cb.webp"
+        "4-1-30239f2b.png",
+        "4-2-eb805a3b.webp"
       ],
-      "answer": "Ngôn Ngữ",
-      "explain": "Ngôn ngữ chung là đặc trưng của cả quốc gia dân tộc lẫn tộc người. Tộc người có thể chỉ có ngôn ngữ nói, chưa có chữ viết."
+      "answer": "Lâu Dài",
+      "explain": "Đường lối kháng chiến: toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính. Pháp muốn đánh nhanh thắng nhanh, ta đánh lâu dài để có thời gian chuyển hoá lực lượng từ yếu thành mạnh."
     },
     {
       "id": "c5",
       "images": [
-        "5-1-18c2ddc1.webp",
-        "5-2-37bfd4db.webp",
-        "5-3-31356ea3.jpg",
-        "5-4-0e1ba0b4.jpg"
+        "5-1-61942198.webp",
+        "5-2-bea424b6.webp"
       ],
-      "answer": "Ý thức tộc người",
-      "explain": "Ý thức tự giác tộc người là đặc trưng thứ ba và là tiêu chí quan trọng nhất để phân định một tộc người: các thành viên tự nhận mình thuộc về cộng đồng tộc người đó."
+      "answer": "Tự Lực",
+      "explain": "Dựa vào sức mình là chính: ta tự lực là chủ yếu, đồng thời tranh thủ giúp đỡ quốc tế khi có điều kiện. Đầu năm 1950, Trung Quốc (18/1) và Liên Xô (30/1) công nhận nước ta."
+    },
+    {
+      "id": "c6",
+      "images": [
+        "6-1-f31d06c9.webp",
+        "6-2-6db94888.webp"
+      ],
+      "answer": "Hậu Phương",
+      "explain": "Giai đoạn 1947–1950, ta vừa đánh vừa xây dựng hậu phương: phong trào Thi đua ái quốc (11/6/1948), dân quân tự vệ và du kích lên tới khoảng 3 triệu người."
+    },
+    {
+      "id": "c7",
+      "images": [
+        "7-1-d2031d8c.webp",
+        "7-2-c4ece030.jpg"
+      ],
+      "answer": "Bí Mật",
+      "explain": "Ngày 11/11/1945, Đảng ra Thông cáo \"tự ý giải tán\", thực chất rút vào hoạt động bí mật để tránh mũi nhọn tấn công của kẻ thù. Tháng 2/1951, Đại hội II đưa Đảng ra hoạt động công khai."
     }
   ],
   "backups": []

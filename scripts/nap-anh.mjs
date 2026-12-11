@@ -1,12 +1,12 @@
 /**
- * Nạp ảnh đuổi hình bắt chữ từ thư mục Ảnh/ vào game.
+ * Nạp ảnh đuổi hình bắt chữ từ thư mục Ảnh/VNR202/ vào game.
  *
- *   Ảnh/
- *     1. Bình Đẳng/        ← tên thư mục là đáp án (số thứ tự ở đầu để sắp câu, được bỏ khi hiện)
- *       1-cai-binh.webp    ← các hình ghép lại, xếp theo tên file: trái → phải
- *       2-hang-dang-thuc.jpg
+ *   Ảnh/VNR202/
+ *     1. Tối Hậu Thư/      ← tên thư mục là đáp án (số thứ tự ở đầu để sắp câu, được bỏ khi hiện)
+ *       1.jpg              ← các hình ghép lại, xếp theo tên file: trái → phải
+ *       2.webp
  *       giai-thich.txt     ← (tuỳ chọn) nội dung thẻ "Kiến thức"
- *     2. Tự Quyết/
+ *     2. Kháng Chiến/
  *       ...
  *
  * 8 thư mục đầu là 8 câu chính, các thư mục sau là câu dự phòng.
@@ -21,7 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.join(ROOT, 'Ảnh');
+const SRC = path.join(ROOT, 'Ảnh', 'VNR202');
 const OUT = path.join(ROOT, 'hinh');
 const JSON_FILE = path.join(ROOT, 'server/data/questions.json');
 const MAIN_COUNT = 8;
@@ -37,29 +37,41 @@ const plain = (s) =>
 const hash = (file) => crypto.createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 8);
 const byName = (a, b) => a.localeCompare(b, 'vi', { numeric: true, sensitivity: 'base' });
 
-/** Giải thích có sẵn cho các từ khoá thường gặp của bài (dùng khi thư mục không có giai-thich.txt). */
+/**
+ * Giải thích có sẵn cho các từ khoá của bài VNR202 – Nhóm 6 (dùng khi thư mục không có giai-thich.txt).
+ * Nội dung theo "Tổng hợp nội dung bài Nhóm 6.md" (Giáo trình Lịch sử Đảng, tr.66–85).
+ */
 const KNOWN = {
-  binhdang: 'Cương lĩnh dân tộc, nội dung 1: các dân tộc hoàn toàn bình đẳng, không phân biệt dân tộc lớn hay nhỏ, trình độ cao hay thấp, bình đẳng trên mọi lĩnh vực.',
-  tuquyet: 'Cương lĩnh dân tộc, nội dung 2: các dân tộc được quyền tự quyết, gồm quyền tách ra thành quốc gia độc lập và quyền tự nguyện liên hiệp. Tự quyết không đồng nghĩa với ủng hộ ly khai, chia rẽ.',
-  lienhiep: 'Xu hướng khách quan thứ hai: các dân tộc trong từng quốc gia, thậm chí ở nhiều quốc gia, muốn liên hiệp lại với nhau. Ngày nay thể hiện qua liên minh khu vực, hợp tác quốc tế.',
-  lienhiepcongnhan: 'Cương lĩnh dân tộc, nội dung 3: liên hiệp công nhân tất cả các dân tộc, thống nhất giải phóng dân tộc với giải phóng giai cấp, đoàn kết nhân dân lao động các dân tộc.',
-  tachra: 'Xu hướng khách quan thứ nhất: cộng đồng dân cư muốn tách ra để hình thành cộng đồng dân tộc độc lập, nổi bật trong phong trào giải phóng dân tộc.',
-  lanhtho: 'Quốc gia dân tộc có lãnh thổ chung ổn định, không bị chia cắt: địa bàn sinh tồn và phát triển của cộng đồng.',
-  ngonngu: 'Ngôn ngữ chung là đặc trưng của cả quốc gia dân tộc lẫn tộc người. Tộc người có thể chỉ có ngôn ngữ nói, chưa có chữ viết.',
-  doanket: 'Các dân tộc Việt Nam có truyền thống đoàn kết gắn bó lâu đời. Quan điểm của Đảng: các dân tộc bình đẳng, đoàn kết, tôn trọng, giúp nhau cùng phát triển.',
-  bansac: 'Mỗi dân tộc ở Việt Nam có bản sắc văn hoá riêng, góp phần tạo nên nền văn hoá Việt Nam thống nhất.',
-  dadang: 'Bản sắc riêng của 54 dân tộc tạo nên sự phong phú, đa dạng của nền văn hoá Việt Nam thống nhất.',
-  dantoc: 'Dân tộc có hai nghĩa: quốc gia dân tộc (nation) và dân tộc – tộc người (ethnie). Việt Nam là một quốc gia dân tộc gồm 54 tộc người.',
-  vanhoa: 'Cộng đồng về văn hoá là một trong ba đặc trưng của tộc người, cùng với ngôn ngữ và ý thức tự giác tộc người.',
-  tocnguoi: 'Dân tộc – tộc người (ethnie) có ba đặc trưng: cộng đồng về ngôn ngữ, cộng đồng về văn hoá và ý thức tự giác tộc người.',
-  ythuc: 'Ý thức tự giác tộc người là tiêu chí quan trọng nhất để phân định một tộc người: các thành viên tự nhận mình thuộc về cộng đồng đó.',
-  kinhte: 'Có chung phương thức sinh hoạt kinh tế là đặc trưng quan trọng nhất của quốc gia dân tộc, là cơ sở gắn kết các bộ phận của dân tộc.',
-  nhanuoc: 'Quốc gia dân tộc có sự quản lý của một nhà nước – nhà nước dân tộc độc lập.',
-  cuonglinh: 'Cương lĩnh dân tộc của chủ nghĩa Mác – Lênin gồm: các dân tộc hoàn toàn bình đẳng, các dân tộc được quyền tự quyết, liên hiệp công nhân tất cả các dân tộc.',
-  xenke: 'Các dân tộc ở Việt Nam cư trú xen kẽ nhau, tạo điều kiện giao lưu, hiểu biết và đoàn kết.',
-  cutruxenke: 'Đặc điểm dân tộc ở Việt Nam: các dân tộc cư trú xen kẽ nhau. Điều này tạo điều kiện để các dân tộc giao lưu, hiểu biết, giúp đỡ nhau cùng phát triển.',
-  ythuctocnguoi: 'Ý thức tự giác tộc người là đặc trưng thứ ba và là tiêu chí quan trọng nhất để phân định một tộc người: các thành viên tự nhận mình thuộc về cộng đồng tộc người đó.',
-  anninh: 'Các dân tộc thiểu số phân bố chủ yếu ở địa bàn có vị trí chiến lược, nên vấn đề dân tộc gắn liền với quốc phòng, an ninh.',
+  toihauthu: 'Trước ngày 19/12/1946, Chủ tịch Hồ Chí Minh nhiều lần đề nghị giải quyết bằng thương lượng nhưng không được đáp lại, Pháp còn gửi liền ba tối hậu thư. Ngày 18/12/1946, Hội nghị Ban Thường vụ Trung ương mở rộng ở Vạn Phúc quyết định phát động kháng chiến toàn quốc.',
+  khangchien: 'Tối 19/12/1946, kháng chiến toàn quốc bùng nổ theo Lời kêu gọi toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh; 20 giờ 3 phút pháo đài Láng nổ súng. Cuộc kháng chiến nổ ra sớm, không cân sức; Hà Nội chiến đấu 60 ngày đêm.',
+  toandan: 'Đường lối kháng chiến: toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính. Toàn dân là huy động mọi người dân tham gia kháng chiến.',
+  toandien: 'Đường lối kháng chiến: toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính. Toàn diện là đánh địch trên mọi mặt: quân sự, chính trị, kinh tế, văn hoá, ngoại giao.',
+  laudai: 'Đường lối kháng chiến: toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính. Pháp muốn đánh nhanh thắng nhanh, ta đánh lâu dài để có thời gian chuyển hoá lực lượng từ yếu thành mạnh.',
+  tuluc: 'Dựa vào sức mình là chính: ta tự lực là chủ yếu, đồng thời tranh thủ giúp đỡ quốc tế khi có điều kiện. Đầu năm 1950, Trung Quốc (18/1) và Liên Xô (30/1) công nhận nước ta.',
+  hauphuong: 'Giai đoạn 1947–1950, ta vừa đánh vừa xây dựng hậu phương: phong trào Thi đua ái quốc (11/6/1948), dân quân tự vệ và du kích lên tới khoảng 3 triệu người.',
+  bimat: 'Ngày 11/11/1945, Đảng ra Thông cáo "tự ý giải tán", thực chất rút vào hoạt động bí mật để tránh mũi nhọn tấn công của kẻ thù. Tháng 2/1951, Đại hội II đưa Đảng ra hoạt động công khai.',
+  congkhai: 'Tháng 2/1951, Đại hội II đưa Đảng ra hoạt động công khai với tên Đảng Lao động Việt Nam, khi thắng lợi Biên giới 1950 đã kết thúc thời kỳ chiến đấu trong vòng vây.',
+  thongcao: 'Thông cáo ngày 11/11/1945: Đảng Cộng sản Đông Dương "tự ý giải tán", thực chất rút vào bí mật; đảng viên hoạt động trong Hội nghiên cứu chủ nghĩa Mác ở Đông Dương.',
+  vietbac: 'Thu đông 1947, Pháp huy động khoảng 15.000 quân tấn công Việt Bắc. Sau 75 ngày đêm (kết thúc 21/12/1947), ta đánh bại cuộc tấn công.',
+  biengioi: 'Chiến dịch Biên giới (16/9–17/10/1950) thắng lợi, kết thúc thời kỳ chiến đấu trong vòng vây.',
+  vongvay: 'Chiến dịch Biên giới (16/9–17/10/1950) thắng lợi, kết thúc thời kỳ chiến đấu trong vòng vây.',
+  nongvoi: 'Hạn chế giai đoạn 1947–1950: phát triển Đảng "quá nóng", chủ quan nóng vội muốn chuyển nhanh sang tổng phản công; Đảng ra chỉ thị uốn nắn.',
+  daihoi: 'Đại hội II họp 11–19/2/1951 tại Vinh Quang, Chiêm Hóa, Tuyên Quang, là "Đại hội kháng chiến kiến quốc", thúc đẩy kháng chiến đến thắng lợi.',
+  kienquoc: 'Đại hội II (2/1951) được gọi là "Đại hội kháng chiến kiến quốc": vừa đẩy mạnh kháng chiến, vừa xây dựng chế độ mới.',
+  danglaodong: 'Tại Đại hội II (2/1951), Đảng ra hoạt động công khai với tên Đảng Lao động Việt Nam.',
+  chinhcuong: 'Chính cương Đảng Lao động Việt Nam (Đại hội II, 1951) nêu tính chất, nhiệm vụ, động lực của cách mạng và 15 chính sách lớn.',
+  dieule: 'Điều lệ Đảng Lao động Việt Nam thông qua tại Đại hội II gồm 13 chương, 71 điều, nêu mục đích và tôn chỉ của Đảng.',
+  tonchi: 'Điều lệ Đảng Lao động Việt Nam (Đại hội II, 1951) nêu mục đích, tôn chỉ của Đảng.',
+  tongbithu: 'Đại hội II bầu Ban Chấp hành Trung ương 19 ủy viên chính thức, 10 dự khuyết; Hồ Chí Minh làm Chủ tịch, Trường Chinh được bầu lại làm Tổng Bí thư.',
+  buoctienmoi: 'Giáo trình đánh giá Đại hội II là "bước tiến mới" trong lãnh đạo, thúc đẩy kháng chiến đến thắng lợi.',
+  giamto: 'Năm 1953, Đảng phát động giảm tô và ban hành Luật Cải cách ruộng đất (4/12/1953), gắn với nhiệm vụ chi viện cho Điện Biên Phủ.',
+  dienbienphu: 'Chiến dịch Điện Biên Phủ bắt đầu ngày 13/3/1954, kéo dài 56 ngày đêm, ba đợt, theo phương châm "đánh chắc, tiến chắc", kết thúc 17 giờ 30 ngày 7/5/1954.',
+  ngoaigiao: 'Thắng lợi quân sự Điện Biên Phủ kết hợp đấu tranh ngoại giao: ngày 8/5/1954 Hội nghị Giơnevơ bàn về Đông Dương, ký Hiệp định ngày 21/7/1954.',
+  hiepdinh: 'Hiệp định Giơnevơ ký ngày 21/7/1954 sau 75 ngày đàm phán, là văn bản pháp lý quốc tế ghi nhận các quyền dân tộc cơ bản của nhân dân Đông Dương.',
+  bandamphan: 'Hội nghị Giơnevơ (8/5–21/7/1954): so sánh lực lượng trên bàn đàm phán không thuận lợi cho ta, nhưng ta giành được văn bản pháp lý quốc tế ghi nhận các quyền dân tộc cơ bản.',
+  dinhchien: 'Cuối năm 1953, Chủ tịch Hồ Chí Minh nêu: thương lượng đình chiến chủ yếu là việc giữa Chính phủ Việt Nam Dân chủ Cộng hòa và Chính phủ Pháp.',
+  thidua: 'Phong trào Thi đua ái quốc phát động ngày 11/6/1948, góp phần xây dựng hậu phương kháng chiến.',
+  phaodailang: '20 giờ 3 phút ngày 19/12/1946, pháo đài Láng nổ súng, đèn điện Hà Nội vụt tắt, mở đầu kháng chiến toàn quốc.',
 };
 
 function fail(msg) {
@@ -67,7 +79,7 @@ function fail(msg) {
   process.exit(1);
 }
 
-if (!fs.existsSync(SRC)) fail(`Không thấy thư mục ${SRC}. Tạo thư mục "Ảnh", mỗi câu một thư mục con đặt tên theo đáp án.`);
+if (!fs.existsSync(SRC)) fail(`Không thấy thư mục ${SRC}. Tạo thư mục "Ảnh/VNR202", mỗi câu một thư mục con đặt tên theo đáp án.`);
 
 const old = fs.existsSync(JSON_FILE) ? JSON.parse(fs.readFileSync(JSON_FILE, 'utf8')) : {};
 const oldExplain = new Map([...(old.questions ?? []), ...(old.backups ?? [])].map((q) => [plain(q.answer), q.explain]));
@@ -105,13 +117,13 @@ for (const folder of folders) {
   let explain = fs.existsSync(txt) ? fs.readFileSync(txt, 'utf8').trim() : '';
   if (!explain) explain = oldExplain.get(plain(answer)) || KNOWN[plain(answer)] || '';
   if (!explain) {
-    explain = `"${answer}" là một từ khoá trong bài Dân tộc trong thời kỳ quá độ lên chủ nghĩa xã hội.`;
+    explain = `"${answer}" là một từ khoá trong bài Đường lối kháng chiến chống thực dân Pháp (1946–1954).`;
     warnings.push(`"${folder}" chưa có giải thích: thêm file giai-thich.txt vào thư mục để hiện thẻ "Kiến thức" đầy đủ.`);
   }
   items.push({ folder, dir, answer, images, explain });
 }
 
-if (items.length === 0) fail('Chưa có thư mục nào có ảnh trong Ảnh/.');
+if (items.length === 0) fail('Chưa có thư mục nào có ảnh trong Ảnh/VNR202/.');
 if (items.length < MAIN_COUNT) warnings.push(`Trận có ${items.length} câu (tối đa ${MAIN_COUNT} câu chính, thư mục thứ ${MAIN_COUNT + 1} trở đi là câu dự phòng).`);
 
 const result = items.map((it, i) => {
@@ -147,7 +159,7 @@ for (const q of result) q.src.images.forEach((f, k) => fs.copyFileSync(path.join
 
 const strip = ({ src, ...q }) => q; // eslint-disable-line no-unused-vars
 const data = {
-  _note: 'Sinh bằng `npm run nap-anh` từ thư mục Ảnh/. Sửa ảnh/đáp án trong Ảnh/ rồi chạy lại lệnh; sửa phần giải thích trong giai-thich.txt của từng thư mục.',
+  _note: 'Sinh bằng `npm run nap-anh` từ thư mục Ảnh/VNR202/. Sửa ảnh/đáp án trong Ảnh/VNR202/ rồi chạy lại lệnh; sửa phần giải thích trong giai-thich.txt của từng thư mục.',
   questions: result.slice(0, MAIN_COUNT).map(strip),
   backups: result.slice(MAIN_COUNT).map(strip),
 };

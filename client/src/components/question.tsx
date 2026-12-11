@@ -13,9 +13,10 @@ export function Slots({ slots, solved = false, className = '' }: { slots: (strin
               key={`${ci}-${c ?? ''}`}
               className={`grid h-[1.6em] w-[1.35em] place-items-center rounded-[0.22em] border-[0.06em] font-display font-bold leading-none ${c ? 'rise' : ''}`}
               style={{
-                borderColor: c ? (solved ? 'var(--color-good)' : 'var(--color-gold)') : 'var(--color-line-strong)',
-                background: c ? (solved ? 'rgb(60 203 127 / 0.16)' : 'rgb(245 184 61 / 0.16)') : 'rgb(0 0 0 / 0.28)',
-                color: c ? (solved ? 'var(--color-good)' : 'var(--color-gold)') : 'transparent',
+                // ô trống: giấy trắng viền mực; chữ gợi ý: viền đỏ; đáp án: nền đỏ cờ, chữ kem
+                borderColor: c ? 'var(--color-accent)' : 'var(--color-line-strong)',
+                background: c ? (solved ? 'var(--color-accent)' : 'rgb(179 38 30 / 0.1)') : 'var(--color-surface)',
+                color: c ? (solved ? 'var(--color-on-accent)' : 'var(--color-accent)') : 'transparent',
                 animationDelay: solved ? `${(wi * 4 + ci) * 45}ms` : undefined,
               }}
             >

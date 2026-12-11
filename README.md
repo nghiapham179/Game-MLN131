@@ -1,28 +1,29 @@
-# Đấu trường Dân tộc · MLN131
+# Đuổi hình bắt chữ · VNR202
 
-Game show **đuổi hình bắt chữ** chạy trên **một màn hình** cho phần thuyết trình **Chương 6 – I. Dân tộc trong thời kỳ quá độ lên CNXH**. Người dẫn bấm trên laptop nối máy chiếu, khán giả bên dưới giơ tay đoán. Không cần điện thoại, không cần đăng nhập.
+Game show **đuổi hình bắt chữ** chạy trên **một màn hình** cho bài thuyết trình của **Nhóm 6 – VNR202: Đường lối kháng chiến toàn quốc chống thực dân Pháp và quá trình đẩy mạnh kháng chiến đến thắng lợi (1946–1954)**. Người dẫn bấm trên laptop nối máy chiếu, khán giả bên dưới giơ tay đoán. Không cần điện thoại, không cần đăng nhập.
 
-- `Ảnh/`: thư mục bạn chuẩn bị ảnh (xem bên dưới).
-- `hinh/` và `server/data/questions.json`: do lệnh `npm run nap-anh` tạo ra từ `Ảnh/`. Hiện có 5 câu: Bản sắc, Bình Đẳng, Cư trú xen kẽ, Ngôn Ngữ, Ý thức tộc người.
+- `Ảnh/VNR202/`: thư mục bạn chuẩn bị ảnh (xem bên dưới).
+- `hinh/` và `server/data/questions.json`: do lệnh `npm run nap-anh` tạo ra từ `Ảnh/VNR202/`. Hiện có 7 câu: Tối Hậu Thư, Kháng Chiến, Toàn Diện, Lâu Dài, Tự Lực, Hậu Phương, Bí Mật.
 - `client/src/lib/show.ts`: luật và diễn biến game (60 giây, mở chữ gợi ý, câu dự phòng).
 - `client/src/pages/Show.tsx`: giao diện game show.
-- `content/noi-dung-dan-toc.md`: nội dung thuyết trình kèm ý nói.
+- `Tổng hợp nội dung bài Nhóm 6.md`: nội dung bài (nguồn cho thẻ "Kiến thức").
 
 ## Chuẩn bị ảnh
 
 ```
-Ảnh/
-  1. Bình Đẳng/            ← tên thư mục là đáp án; số ở đầu để sắp thứ tự câu
-    1-cai-binh.webp        ← các hình ghép lại, xếp theo tên file từ trái sang phải
-    2-hang-dang-thuc.jpg
+Ảnh/VNR202/
+  1. Tối Hậu Thư/          ← tên thư mục là đáp án; số ở đầu để sắp thứ tự câu
+    1.jpg                  ← các hình ghép lại, xếp theo tên file từ trái sang phải
+    2.webp
+    3.webp
     giai-thich.txt         ← (tuỳ chọn) nội dung thẻ "Kiến thức" khi lật đáp án
-  2. Tự Quyết/
+  2. Kháng Chiến/
   ...
 ```
 
 - Tối đa 8 câu chính (8 thư mục đầu), thư mục thứ 9 trở đi là câu dự phòng. Thư mục chưa có ảnh được bỏ qua; ảnh để trong thư mục con (ví dụ `khong-dung/`) cũng được bỏ qua.
 - Mỗi câu 1–4 hình. Thứ tự hình theo tên file, nên đặt số ở đầu (`1-…`, `2-…`).
-- Không có `giai-thich.txt` thì game dùng giải thích có sẵn cho các từ khoá thường gặp của bài (bình đẳng, tự quyết, liên hiệp, lãnh thổ, ngôn ngữ, đoàn kết, bản sắc, đa dạng, tộc người…).
+- Không có `giai-thich.txt` thì game dùng giải thích có sẵn cho các từ khoá của bài (tối hậu thư, kháng chiến, toàn diện, lâu dài, tự lực, hậu phương, bí mật, công khai, hiệp định, Điện Biên Phủ…), viết theo file tổng hợp nội dung của nhóm.
 - Ảnh nên dưới 500 KB.
 
 Rồi chạy:
